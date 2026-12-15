@@ -88,7 +88,7 @@ button:focus-visible,.ev:focus-visible,.box:focus-visible{outline:2px solid var(
 @keyframes breathe{50%{transform:scale(1.008) translateY(-.4%)}}
 .talking svg{animation:speak .28s ease-in-out infinite alternate}
 @keyframes speak{from{transform:translateY(0)}to{transform:translateY(-1.2%)}}
-.char.enter{animation:enter .22s ease-out}
+.char.enter{animation:enter .22s ease-out} .char.charOut{animation:charOut .3s ease-in forwards;z-index:1;pointer-events:none} @keyframes charOut{from{opacity:1;transform:translateX(-50%)}to{opacity:0;transform:translateX(-56%) scale(.97)}} .char.emote>*{animation:emote .34s cubic-bezier(.2,1.6,.4,1)} @keyframes emote{0%{transform:scale(1)}35%{transform:scale(1.035,.97) translateY(1%)}70%{transform:scale(.985,1.02) translateY(-1.2%)}100%{transform:scale(1)}}
 @keyframes enter{from{opacity:0;transform:translateX(-46%)}to{opacity:1;transform:translateX(-50%)}}
 .mouth{transform-box:fill-box;transform-origin:center}
 .talking .mouth{animation:talk .16s infinite alternate}
@@ -3331,10 +3331,14 @@ function renderHP(){
 }
 function setScene(c,m,enter){
   const ch=CH[c], pos=G.loc||(C.pos&&C.pos[c])||ch.pos, stage=$('stage');
-  const changed=stage.dataset.pos!==pos||$('char').dataset.who!==c;
+  const samePos=stage.dataset.pos===pos,changed=!samePos||$('char').dataset.who!==c;
   if(stage.dataset.pos!==pos||!$('wall').firstChild){$('wall').innerHTML=bgHTML(pos);$('fg').innerHTML=fgHTML(pos);stage.classList.toggle('hasbg',pos in BGIMG)}
   stage.dataset.pos=pos;
   $('plate').textContent=(C.plate&&C.plate[c])||ch.plate;
+  {const ce=$('char'),ow=ce.dataset.who,om=ce.dataset.m;
+   if(changed&&enter!==false&&ow&&ce.firstChild&&samePos&&!matchMedia('(prefers-reduced-motion: reduce)').matches){ce.parentNode.querySelectorAll('.charOut').forEach(e=>e.remove());const gh=ce.cloneNode(true);gh.removeAttribute('id');gh.className='char charOut';ce.parentNode.insertBefore(gh,ce);setTimeout(()=>gh.remove(),320)}
+   if(!changed&&ow===c&&om!==String(m)&&ce.firstChild){ce.classList.remove('emote');void ce.offsetWidth;ce.classList.add('emote');setTimeout(()=>ce.classList.remove('emote'),360)}
+   ce.dataset.m=String(m)}
   $('char').dataset.who=c;blipHi=FEMALE.has(c);
   $('char').innerHTML=charSVG(c,m,pos);
   if(changed&&enter!==false){$('char').classList.remove('enter');void $('char').offsetWidth;$('char').classList.add('enter')}
