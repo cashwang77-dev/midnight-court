@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="日系視覺小說風格的法庭攻防遊戲：交互詰問、出示證物、提出異議，破解十二個案件，邊玩邊學 41 條台灣刑法與刑事訴訟法。">
+<meta name="description" content="日系視覺小說風格的法庭攻防遊戲：交互詰問、出示證物、提出異議，破解十三個案件（含終章），邊玩邊學 43 條台灣刑法與刑事訴訟法。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Cash的午夜檔案室">
-<meta property="og:description" content="日系視覺小說風格的法庭攻防遊戲：交互詰問、出示證物、提出異議，破解十二個案件，邊玩邊學 41 條台灣刑法與刑事訴訟法。">
+<meta property="og:description" content="日系視覺小說風格的法庭攻防遊戲：交互詰問、出示證物、提出異議，破解十三個案件（含終章），邊玩邊學 43 條台灣刑法與刑事訴訟法。">
 <meta property="og:image" content="https://cashwang77-dev.github.io/midnight-court/img/promo/cover.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#13100e">
@@ -380,7 +380,7 @@ button:focus-visible,.ev:focus-visible,.box:focus-visible{outline:2px solid var(
   </div>
 
   <section class="screen" id="title">
-    <p class="sub">法庭攻防・交互詰問・十二個案件</p>
+    <p class="sub">法庭攻防・交互詰問・十三個案件・終章「午夜的棋手」</p>
     <div class="stage heroArt" id="heroArt" data-pos="bench" aria-hidden="true"></div>
     <h1 class="hero"><span class="pre">Cash的</span>午夜<em>檔案室</em></h1>
     <div class="docket">
@@ -659,6 +659,9 @@ const ICON = {
   bat:`<path d="M10 40 L36 10" stroke="#b8bec6" stroke-width="7" stroke-linecap="round"/><path d="M10 40 L16 33" stroke="#2a2a2a" stroke-width="7" stroke-linecap="round"/>`,
   truck:`<rect x="4" y="14" width="26" height="18" fill="#c9ced8"/><path d="M30 20h8l6 6v6H30z" fill="#8a9aaa"/><circle cx="12" cy="34" r="4" fill="#2a2a2a"/><circle cx="36" cy="34" r="4" fill="#2a2a2a"/>`,
   cuff:`<circle cx="24" cy="24" r="14" fill="#d0a54c"/><circle cx="24" cy="24" r="10" fill="none" stroke="#8a6a20" stroke-width="2"/><text x="24" y="29" text-anchor="middle" font-size="13" font-weight="900" fill="#5a3e10">鴞</text>`,
+  plug:`<rect x="12" y="10" width="24" height="28" rx="5" fill="#d9dde3"/><circle cx="20" cy="22" r="2.4" fill="#2a2f38"/><circle cx="28" cy="22" r="2.4" fill="#2a2f38"/><path d="M18 31h12" stroke="#7a8696" stroke-width="2"/><path d="M33 8 q5 -3 8 1 M35 12 q3 -2 5 0" stroke="#5aa0d8" stroke-width="2" fill="none"/>`,
+  car:`<path d="M6 30 L10 19 Q12 15 17 15 H31 Q36 15 38 19 L42 30 V36 H6Z" fill="#5a6a80"/><rect x="13" y="18" width="22" height="7" rx="1" fill="#c4ccd6"/><circle cx="14" cy="36" r="4" fill="#1a1a1a"/><circle cx="34" cy="36" r="4" fill="#1a1a1a"/><rect x="18" y="29" width="12" height="4" fill="#f1e8d6"/>`,
+  dots:`<rect x="9" y="6" width="30" height="36" rx="2" fill="#f4efe6"/><g fill="#e8c43a"><circle cx="16" cy="14" r="1.6"/><circle cx="22" cy="14" r="1.6"/><circle cx="16" cy="20" r="1.6"/><circle cx="28" cy="20" r="1.6"/><circle cx="22" cy="26" r="1.6"/><circle cx="32" cy="32" r="1.6"/><circle cx="16" cy="32" r="1.6"/></g><circle cx="30" cy="30" r="7" fill="none" stroke="#2a2f38" stroke-width="2.5"/><path d="M35 35l5 5" stroke="#2a2f38" stroke-width="3"/>`,
   coat:`<path d="M14 8 L24 14 L34 8 L42 16 L38 42 H10 L6 16Z" fill="#2a3a5a"/><path d="M24 14 V42" stroke="#1a2438" stroke-width="2"/>`
 };
 
@@ -704,6 +707,8 @@ const LAWS = {
   foresee:{n:"刑法第17條",t:"加重結果犯",a:"因犯罪致發生一定之結果，而有加重其刑之規定者，如行為人不能預見其發生時，不適用之。",e:"像傷害致死這種「加重結果犯」，只有在死亡結果客觀上可以預見時，才能用較重的條文處罰。"},
   justified:{n:"刑法第22條",t:"業務上正當行為",a:"業務上之正當行為，不罰。",e:"醫師開刀、教練依規則指導對練等，在業務範圍內遵守規範的行為，即使有身體接觸或造成傷害，也不罰。依規則進行的運動競技，一般也認為不具違法性。"},
   attempt:{n:"刑法第25條",t:"未遂犯",a:"已著手於犯罪行為之實行而不遂者，為未遂犯。未遂犯之處罰，以有特別規定者為限，並得按既遂犯之刑減輕之。",e:"已經開始動手但沒有成功，就是未遂。殺人罪有處罰未遂的規定（第271條第2項）。"},
+  arson2:{n:"刑法第174條第1項",t:"放火燒燬住宅以外之建築物",a:"放火燒燬現非供人使用之他人所有住宅或現未有人所在之他人所有建築物、礦坑、火車、電車或其他供水、陸、空公眾運輸之舟、車、航空機者，處三年以上十年以下有期徒刑。",e:"燒燬當時沒有人在裡面的建築物（例如深夜無人的檔案室），適用第174條；如果是有人居住或有人在內的建築物，則適用刑度更重的第173條。"},
+  evidence:{n:"刑法第165條",t:"湮滅刑事證據罪",a:"偽造、變造、湮滅或隱匿關係他人刑事被告案件之證據，或使用偽造、變造之證據者，處二年以下有期徒刑、拘役或一萬五千元以下罰金。",e:"毀掉、藏起或偽造「別人」刑事案件的證據，就構成本罪。法院保管中的帳冊、扣押物都屬於這類證據。值得注意的是，被告湮滅「自己」案件的證據不在本條處罰範圍，但可能另外構成毀損、放火等罪。"},
   renounce:{n:"刑法第27條第1項",t:"中止犯",a:"已著手於犯罪行為之實行，而因己意中止或防止其結果之發生者，減輕或免除其刑。結果之不發生，非防止行為所致，而行為人已盡力為防止行為者，亦同。",e:"犯人已經動手，卻出於自己的意思停下來，或積極阻止結果發生（例如下毒後自己叫救護車），可以減輕或免除其刑。這是法律給犯人回頭的機會。"}
 };
 const LAW_ORDER=Object.keys(LAWS);
@@ -2513,6 +2518,233 @@ const CASES=[
  ]
  }
 },
+/* ---------- 終章（2026-12-16 大進化）：午夜的棋手。第五案匿名信「真正下棋的人」的答案 ---------- */
+{id:'c13',no:'117年度訴字第1號',name:'午夜的棋手',charge:'放火燒燬建築物（刑法第174條第1項）、湮滅刑事證據（刑法第165條）',def:'小安',
+ sum:'法院委託保管曜鴞與霓垣原始帳冊的沐樺大樓 B1 檔案室，在午夜被燒毀。火場裡唯一的人，是王小棒的助理小安。',
+ verdict:'檔案室偵煙器於被告刷卡進入前七分鐘即已動作；起火裝置為可遠端操控之 Wi-Fi 智慧插座，與被告所購之機械式定時插座不同，且其啟動指令來自沐樺資安室帳號。證人葛志遠案發時在大樓內，匿名信與誘使被告前往之字條經鑑定出自同一台資安室印表機。縱火、湮滅證據者為證人葛志遠，被告小安無罪；檢方另以放火、湮滅證據及誣告等罪嫌偵辦葛志遠，並重啟十八年前沐樺出納挪用案之調查。',
+ plate:{an:'被告'},
+ ev:{
+  note:{n:'午夜的字條',i:'mail',d:'1/8 晚間塞進小安信箱的列印字條：\n「想知道你父親那張借據，當年是誰替曜鴞簽核的嗎？今晚 23:45，沐樺 B1 檔案室。棋盤上，每一枚棋子都有它的位置。」\n沒有署名。'},
+  access:{n:'B1 門禁紀錄',i:'card',d:'沐樺大樓 B1 檔案室門禁（資安部匯出）：\n1/8 23:48:06　事務所授權卡（小安）　刷入\n當晚無其他刷卡紀錄。\n檔案室為法院委託保管曜鴞、霓垣案原始帳冊之處所。'},
+  letter:{n:'第五案後的匿名信',i:'mail',d:'第五案結束後寄到事務所的匿名信，同樣是列印字：\n「曜鴞只是一枚棋子。真正下棋的人，還在看著你。」\n王小棒一直把它收在抽屜裡。'},
+  order:{n:'小安的網購訂單',i:'doc',d:'1/5 小安在網路上購買：\n「機械式定時插座 TS-20」1個，NT$199\n商品說明：旋鈕式機械定時，無網路功能，無法遠端操作。\n備註：事務所魚缸開燈用。'},
+  burn:{n:'小安的就醫紀錄',i:'med',d:'1/9 00:40 急診：右手掌一度至二度燙傷。\n小安自述：進門時檔案櫃已在冒煙，拿走廊的滅火器衝進去滅火，再打 119。'},
+  map:{n:'B1 平面圖',i:'doc',d:'沐樺大樓 B1：檔案室只有一個出入口，門外走廊設有監視器。\n大樓防災中心設在 1F，火警受信總機每日自動與標準時間校時。'},
+  panel:{n:'火警受信總機紀錄',i:'bolt',d:'消防局調取之防災中心受信總機原始紀錄：\n1/8 23:41:20　B1 檔案室 偵煙器 動作\n1/8 23:53:02　B1 檔案室 差動式偵熱器 動作（全棟警報）\n總機時間每日自動校時，誤差 1 秒以內。'},
+  page:{n:'燒剩的帳冊殘頁',i:'fire',d:'起火點第三排檔案櫃灰燼中找到的曜鴞資產帳冊殘頁：\n「G.Z.Y.　資料費　每月 NT$80,000（沐樺客戶名冊、內部公文格式）」\n其餘字跡已燒毀。'},
+  socket:{n:'點火裝置殘骸鑑定',i:'plug',d:'起火點灰燼中的插座殘骸。\n鑑定：Wi-Fi 智慧插座 SP-90，內含無線晶片，可用手機 App 遠端開關；插座上接有加熱線圈與助燃物。'},
+  cloud:{n:'智慧插座雲端紀錄',i:'phone',d:'插座品牌雲端平台回覆檢方：\n裝置 SP-90 綁定帳號：sec-admin（沐樺資安部共用帳號）\n1/8 23:40:12　遠端指令「開啟」\n指令來源 IP：沐樺大樓 7F 資安室。'},
+  parking:{n:'停車場車牌辨識紀錄',i:'car',d:'沐樺大樓 B2 停車場：\n1/8 23:12　ARK-1108　入場\n1/9 00:31　ARK-1108　出場\n車主登記：葛志遠。'},
+  dots:{n:'印表機追蹤碼鑑定',i:'dots',d:'彩色雷射印表機會在每張紙上印出肉眼幾乎看不見的黃色追蹤點，記錄機器序號與列印時間。\n鑑定結果：「午夜的字條」與「第五案後的匿名信」，追蹤碼都指向同一台印表機，序號 MH-SEC-07，設置於沐樺大樓 7F 資安室。'}
+ },
+ start:['note','access','letter','order','burn','map'],
+ n:{
+ intro:[
+  {scene:'一月九日　凌晨零時十分',sub:'沐樺大樓　地下一樓'},
+  {loc:'lobby'},
+  {c:'an',m:'shock',t:'律、律師……檔案室燒起來了……我到的時候，裡面已經在冒煙了……'},
+  {c:'an',m:'sad',t:'警察說……火場裡只有我一個人。他們要帶我走。'},
+  {scene:'一月十二日　上午九時',sub:'王小棒律師事務所'},
+  {loc:'office'},
+  {c:'zhou',m:'think',t:'（小安的座位空著。這幾年來，這是第一次。）'},
+  {c:'pros',m:'normal',t:'王律師。我是以私人身分來的，這件案子我必須迴避，起訴的是鍾檢察官。'},
+  {c:'pros',t:'沐樺 B1 檔案室，保管的是曜鴞和霓垣兩案的原始帳冊。下個月，地檢署要把兩案合併追查「幕後的人」。'},
+  {c:'pros',m:'angry',t:'帳冊燒掉了一半。檢方認為，是小安為了湮滅她父親的借款紀錄，放的火。'},
+  {c:'zhou',m:'angry',t:'小安的父親是曜鴞的受害者，她沒有理由燒掉能定曜鴞罪的證據。'},
+  {c:'pros',m:'sad',t:'我知道。但門禁、監視器都指向她。……還有一件事，她身上有這個。'},
+  {give:'note'},
+  {c:'zhou',m:'shock',t:'「棋盤上，每一枚棋子都有它的位置」……'},
+  {c:'zhou',m:'think',t:'（第五案之後寄來的那封信——「真正下棋的人，還在看著你」。是同一個人。）'},
+  {scene:'同日　上午十一時',sub:'看守所　律師接見室'},
+  {loc:'lobby'},
+  {c:'an',m:'sad',t:'律師……對不起。我知道很可疑，可是那張字條提到我爸。我想知道，當年是誰把我爸推進曜鴞的。'},
+  {c:'an',t:'我十一點四十八分刷卡進去，門一開就聞到煙味。第三排櫃子底下在冒火，我抓了走廊的滅火器衝進去。'},
+  {c:'an',m:'sweat',t:'手……有點燙傷而已，沒事的。'},
+  {c:'zhou',m:'sad',t:'小安。我從來沒告訴過你，我為什麼當律師。'},
+  {c:'zhou',t:'十八年前，我爸是沐樺的出納。帳上少了三百萬，所有紀錄都指向他。他被辭退，背了一輩子小偷的名聲。'},
+  {c:'zhou',m:'sad',t:'那時候，沒有任何人站在他旁邊。'},
+  {c:'an',m:'shock',t:'所以你執業的第一件刑事案……林小姐的零用金案，你堅持要接，因為那也是沐樺……'},
+  {c:'zhou',t:'這一次，我會站在你旁邊。從頭到尾。'},
+  {c:'an',m:'happy',t:'……嗯。'},
+  {loc:null},
+  {c:'judge',t:'現在開庭。本案被告為王小棒律師事務所助理，本庭會格外注意公正。'},
+  {c:'zhong',t:'檢方鍾毅。被告於一月八日深夜，以事務所授權門禁卡進入檔案室，以定時裝置引燃檔案櫃，燒燬法院委託保管之證據。'},
+  {c:'zhong',m:'smug',t:'王律師，我會依證據起訴。就算被告是你的助理，也一樣。'},
+  {law:'arson2'},
+  {c:'zhong',t:'檢方傳喚第一位證人，沐樺大樓資安長，葛志遠。'},
+  {c:'ge',m:'smug',t:'葛志遠。又見面了，王律師。沐樺的每一張卡、每一支鏡頭，都是我的系統管的。'},
+  {c:'an',m:'think',t:'（他……就是鄭小姐那件 AI 聲音詐騙案裡，那個資安主管。）'},
+  {go:'t1'}
+ ],
+ t1:{cross:1,title:'門禁與監視器',w:'ge',st:[
+  {t:'那晚十一點四十八分，被告用事務所的授權卡，刷進了 B1 檔案室。',press:[
+    {c:'zhou',t:'你確定刷卡的是被告本人？'},
+    {c:'ge',m:'smug',t:'監視器拍得清清楚楚。她自己也承認了，不是嗎？'},
+    {c:'an',m:'sad',t:'……我是有進去，可是那時候已經在冒煙了。'}]},
+  {t:'檔案室只有一個出入口。她進去之後，監視器沒拍到任何人進出。',press:[
+    {c:'zhou',t:'在她進去之前呢？有沒有人進出過？'},
+    {c:'ge',t:'當天晚上，沒有任何刷卡紀錄。'},
+    {c:'zhou',m:'think',t:'（沒有人進出，火卻燒起來了……）'}]},
+  {t:'她進去五分鐘後，十一點五十三分，火警系統才響起來。',contra:'panel',solve:'t1s',press:[
+    {c:'zhou',t:'火警的時間，是從哪裡來的？'},
+    {c:'ge',m:'smug',t:'我們資安部整理的事件報表。全棟警報在十一點五十三分響起。'},
+    {c:'zhong',t:'……審判長，檢方另外向消防局調了防災中心「受信總機」的原始紀錄。檢方認為，應該一併提出。'},
+    {give:'panel'},
+    {c:'an',m:'shock',t:'律師，鍾檢察官把原始紀錄交出來了！'}]},
+  {t:'動機很明顯。那些帳冊裡，記著她父親當年跟曜鴞借錢的紀錄。',press:[
+    {c:'zhou',t:'帳冊裡記著什麼，你怎麼會知道？'},
+    {c:'ge',m:'sweat',t:'……資安部負責保管清冊。我看過目錄而已。'},
+    {c:'zhou',m:'think',t:'（目錄而已……卻知道得這麼清楚？）'}]}
+ ]},
+ t1s:[
+  {banner:'異議！'},
+  {c:'zhou',t:'十一點五十三分響的，是「全棟警報」。但受信總機記得更早的事。'},
+  {c:'zhou',m:'angry',t:'十一點四十一分二十秒，檔案室的偵煙器就已經動作了！被告刷卡進門，是十一點四十八分！',flash:1},
+  {c:'ge',m:'shock',t:'……！',shake:1},
+  {c:'zhou',t:'被告進門之前七分鐘，火就已經在燒了。'},
+  {c:'ge',m:'sweat',t:'那、那是總機的時鐘不準！'},
+  {present:{ok:'map',c:'judge',q:'辯方，總機的時間可以相信嗎？'}},
+  {banner:'就是這個！'},
+  {c:'zhou',t:'B1 平面圖的說明寫得很清楚：防災中心的受信總機，每天自動和標準時間校時。'},
+  {c:'zhong',m:'normal',t:'……檢方向消防局確認過，誤差在一秒以內。'},
+  {c:'ge',m:'angry',t:'哼。那就更簡單了——她早就裝好定時裝置，時間一到自己點火。進去，只是回來確認而已！'},
+  {choice:{c:'judge',q:'辯方，起火時被告不在現場，代表什麼？',opts:[
+    {t:'被告一定無罪，不用再審了',r:'證人提出了「定時裝置」的說法，還沒有被排除。'},
+    {t:'被告要自己證明沒有裝定時裝置',r:'被告不需要自證無罪。舉證責任在檢方。'},
+    {t:'檢方必須證明定時裝置和被告有關，證據不足就不能定罪',ok:1}]}},
+  {c:'zhou',t:'證人說是定時裝置，那就請檢方證明，那個裝置是被告的。'},
+  {c:'zhong',t:'檢方正有此意。檢方傳喚火災現場勘查人員。'},
+  {c:'guo',m:'smug',t:'鑑識科，郭建國。我現在不辦偵訊了，專門看火場。'},
+  {c:'an',m:'sweat',t:'（第三案那個……半夜問口供的警察！）'},
+  {c:'guo',m:'sweat',t:'……王律師，那件事我記得。這一次，我只講我在火場看到的東西。'},
+  {go:'t2'}
+ ],
+ t2:{cross:1,title:'火場的殘骸',w:'guo',st:[
+  {t:'起火點在第三排檔案櫃底下，那一排燒得最嚴重。',press:[
+    {c:'zhou',t:'第三排放的是什麼？'},
+    {c:'guo',t:'曜鴞資產最早期的原始帳冊。灰燼裡只撿回幾張殘頁。'},
+    {give:'page'},
+    {c:'an',m:'think',t:'「G.Z.Y.　資料費　每月八萬」……這是付給誰的錢？'}]},
+  {t:'灰燼裡找到一個插座的殘骸，就是點火用的裝置。',press:[
+    {c:'zhou',t:'是什麼樣的插座？'},
+    {c:'guo',t:'鑑定報告在這裡。插座接上加熱線圈和助燃物，時間一到，通電就會起火。'},
+    {give:'socket'}]},
+  {t:'被告一月五日在網路上買了「定時插座」，訂單就在這裡，跟火場裡的是同一種東西。',contra:'order',solve:'t2s',press:[
+    {c:'zhou',t:'同一種東西？你比對過型號嗎？'},
+    {c:'guo',m:'smug',t:'定時插座就是定時插座，還能差到哪裡去？'}]},
+  {t:'她事先設好時間，十一點四十分通電，再趕回來確認燒起來了沒有。',press:[
+    {c:'zhou',t:'十一點四十分，被告人在哪裡？'},
+    {c:'an',m:'sad',t:'我……在搭計程車。可是司機我不記得是誰……'},
+    {c:'guo',t:'所以沒有人能證明。'}]}
+ ]},
+ t2s:[
+  {banner:'異議！'},
+  {c:'zhou',t:'「同一種東西」？請看被告的訂單。'},
+  {c:'zhou',m:'angry',t:'被告買的是「機械式定時插座 TS-20」——旋鈕式，沒有網路功能！'},
+  {c:'zhou',m:'angry',t:'而火場裡的殘骸，是內含無線晶片的「Wi-Fi 智慧插座 SP-90」！兩種完全不同的東西！',flash:1},
+  {c:'guo',m:'shock',t:'……型、型號不一樣！？',shake:1},
+  {c:'an',m:'happy',t:'那個定時插座，是我買來給事務所魚缸開燈用的！現在還在魚缸旁邊！'},
+  {present:{ok:'socket',c:'judge',q:'辯方，那麼火場裡的裝置，是怎麼啟動的？'}},
+  {banner:'就是這個！'},
+  {c:'zhou',t:'Wi-Fi 智慧插座不需要事先設定時間。它要綁定一個手機 App 帳號，從任何地方按一下，就能通電。'},
+  {c:'zhou',m:'smug',t:'也就是說——放火的人，根本不需要在現場。'},
+  {choice:{c:'judge',q:'辯方，要查出是誰按下開關，應該向哪裡調取紀錄？',opts:[
+    {t:'問被告的手機裡有沒有這個 App',r:'被告買的是機械式插座。要找的是「那支智慧插座」綁定的帳號。'},
+    {t:'向插座品牌的雲端平台，調取裝置綁定帳號與操作紀錄',ok:1},
+    {t:'調閱檔案室外的監視器',r:'監視器只拍到被告進出。遠端開關的人，不會出現在畫面裡。'}]}},
+  {c:'zhong',t:'……檢方已經發函。審判長，平台剛剛回覆了。'},
+  {give:'cloud'},
+  {c:'zhong',m:'shock',t:'綁定帳號「sec-admin」，沐樺資安部的共用帳號。十一點四十分十二秒，遠端指令「開啟」，來源是沐樺大樓七樓，資安室。'},
+  {c:'an',m:'shock',t:'資安室……！'},
+  {c:'zhou',t:'有人在檔案室裡放了可以遠端點火的裝置，燒掉證據，再用一張字條把小安叫到火場。'},
+  {law:'evidence'},
+  {c:'zhou',m:'angry',t:'審判長，辯方請求再次傳喚證人葛志遠。'},
+  {c:'judge',t:'准許。證人葛志遠，請回到證人席。'},
+  {c:'ge',m:'smug',t:'……呵。王律師，你是不是想說，資安室的人就是兇手？'},
+  {go:'t3'}
+ ],
+ t3:{cross:1,title:'午夜的棋手',w:'ge',st:[
+  {t:'sec-admin 是部門共用帳號，資安室的電腦誰都能用。那天晚上，我早就下班了。',press:[
+    {c:'zhou',t:'早就下班？幾點離開公司的？'},
+    {c:'ge',t:'六點多。我記得很清楚。'},
+    {c:'zhong',t:'……審判長，檢方調取了沐樺停車場的車牌辨識紀錄，請辯方一併參考。'},
+    {give:'parking'},
+    {c:'an',m:'think',t:'（ARK-1108……車主是……）'}]},
+  {t:'十一點四十分，我在新店的家裡睡覺。離沐樺大樓很遠。',contra:'parking',solve:'t3s',press:[
+    {c:'zhou',t:'有人能證明嗎？'},
+    {c:'ge',m:'smug',t:'我一個人住。系統工程師，習慣早睡。'}]},
+  {t:'我跟曜鴞、霓垣，一點關係都沒有。我只是個管系統的。',press:[
+    {c:'zhou',t:'鄭雅雯那件案子，霓垣用 AI 合成財務長的聲音騙走兩百萬。那段聲音的樣本，是從哪裡來的？'},
+    {c:'ge',m:'sweat',t:'……公司電話會自動錄音，任何人都可能拿到。'},
+    {c:'zhou',m:'think',t:'（任何人？錄音檔不是只有資安部能調嗎？）'}]},
+  {t:'被告自己看到一張可疑的字條就跑去，出事怪不得任何人。',press:[
+    {c:'zhou',t:'等一下。字條的事，你是從哪裡知道的？'},
+    {c:'ge',m:'sweat',t:'新、新聞有報……'},
+    {c:'an',m:'angry',t:'新聞從來沒有報過字條的事！那是檢方偵查不公開的資料！'},
+    {c:'ge',m:'angry',t:'……那就是我在走廊聽人說的！'}]}
+ ]},
+ t3s:[
+  {banner:'異議！'},
+  {c:'zhou',t:'在新店的家裡睡覺？請看停車場的車牌辨識紀錄。'},
+  {c:'zhou',m:'angry',t:'車牌 ARK-1108，車主葛志遠。晚上十一點十二分進入沐樺停車場，凌晨十二點三十一分才離開！',flash:1},
+  {c:'ge',m:'shock',t:'……！',shake:1},
+  {c:'zhou',t:'十一點四十分，遠端點火的指令從七樓資安室送出時——你就在這棟大樓裡。'},
+  {c:'ge',m:'sweat',t:'我、我是回公司加班！在大樓裡，不代表按下開關的人是我！'},
+  {c:'ge',m:'angry',t:'而且我有什麼理由燒那些帳冊？說動機啊，王律師！'},
+  {present:{ok:'page',c:'judge',q:'辯方，證人有燒毀帳冊的動機嗎？'}},
+  {banner:'就是這個！'},
+  {c:'zhou',t:'起火點第三排，曜鴞最早期的帳冊。燒剩的殘頁上寫著——'},
+  {c:'zhou',m:'angry',t:'「G.Z.Y.，資料費，每月八萬。沐樺客戶名冊、內部公文格式」。葛、志、遠！',flash:1},
+  {c:'zhou',t:'吳承翰的尾款案，假冒廠商的通知，用的是沐樺內部的格式和付款流程。鄭雅雯的案子，AI 合成的是沐樺財務長的聲音。'},
+  {c:'zhou',m:'angry',t:'曜鴞和霓垣需要的東西，都是從沐樺流出去的。而能拿到這一切的人，只有管系統的你！'},
+  {c:'ge',m:'sweat',t:'……縮寫一樣的人，天底下多得是。你沒辦法證明，那張字條、那封信，跟我有任何關係。'},
+  {present:{ok:'letter',c:'judge',q:'辯方，還有什麼能把證人和字條連在一起？'}},
+  {banner:'就是這個！'},
+  {c:'zhou',t:'第五案之後寄到事務所的匿名信。我一直留著。'},
+  {c:'zhou',t:'彩色雷射印表機，會在每張紙上印出肉眼幾乎看不見的黃色小點，記錄機器的序號。'},
+  {c:'zhong',t:'……檢方昨天把兩份文件送了鑑定。結果剛剛出來。'},
+  {give:'dots'},
+  {c:'zhong',m:'shock',t:'「午夜的字條」和那封匿名信，出自同一台印表機。序號 MH-SEC-07——沐樺大樓七樓，資安室。'},
+  {c:'zhou',m:'angry',t:'葛志遠！真正下棋的人，就是你！',flash:1,shake:1},
+  {c:'ge',m:'break',t:'…………！！',shake:1,flash:1},
+  {c:'ge',m:'sad',t:'……呵呵。系統記下的東西，果然還是會留下來啊。'},
+  {c:'ge',m:'sad',t:'十八年前，沐樺的帳上少了三百萬。是我拿的。我改了系統紀錄，讓所有證據都指向那個出納。'},
+  {c:'ge',m:'smug',t:'那個出納姓王。王律師，你的眼睛跟他一模一樣。'},
+  {c:'zhou',m:'shock',t:'……！',shake:1},
+  {c:'ge',t:'從那天起我就懂了：掌握紀錄的人，就能決定誰有罪。曜鴞要客戶名冊，霓垣要財務長的聲音，我照價賣給他們。棋子用完，就丟掉。'},
+  {c:'ge',m:'angry',t:'直到你出現在林曉晴那件零用金案的法庭上，一件一件，把我的棋子全部吃掉。'},
+  {c:'ge',m:'sad',t:'所以我寄了那封信。我想看看，王出納的兒子能走到哪裡。……結果，你走到了我面前。'},
+  {c:'ge',t:'帳冊下個月要重查，G.Z.Y. 遲早會被看見。燒掉它，再讓你的助理背黑鍋——就像十八年前一樣。'},
+  {c:'an',m:'angry',t:'你……你把別人的人生，當成棋子！'},
+  {c:'zhong',m:'angry',t:'葛志遠，檢方將以放火、湮滅刑事證據及誣告罪嫌對你偵辦，並當庭聲請羈押。十八年前的挪用案，檢方也會重新調查。'},
+  {law:'false'},
+  {choice:{c:'judge',q:'辯方，請作最後陳述。本案應如何判決？',opts:[
+    {t:'被告進入火場、手上有燙傷，仍有可疑之處，應從輕量刑',r:'起火時被告不在現場，她是去滅火的人。'},
+    {t:'起火在被告進入之前，點火裝置非被告所有、由他人遠端啟動，被告無罪',ok:1},
+    {t:'證人已經認罪，所以被告自動無罪',r:'被告無罪的理由，是檢方的證據無法證明她犯罪，而不是因為別人認罪。'}]}},
+  {c:'zhou',t:'起火的時候，被告不在現場；點火的裝置不是她的；按下開關的，是資安室。'},
+  {c:'zhou',m:'smug',t:'她衝進火場，是為了救下那些證據。這樣的人，不是被告——是證人。'},
+  {law:'presume'},
+  {c:'judge',t:'本庭宣判。被告小安——'},
+  {banner:'無罪',calm:1},
+  {scene:'一月二十日　傍晚',sub:'王小棒律師事務所'},
+  {loc:'office'},
+  {c:'an',m:'happy',t:'律師！我回來了！……魚缸的燈，這幾天都沒人開吧？'},
+  {c:'zhou',m:'happy',t:'沒有。它在等你。'},
+  {c:'pros',m:'happy',t:'王律師。地檢署正式重啟十八年前的沐樺挪用案了。系統的原始備份，葛志遠沒刪乾淨。'},
+  {c:'zhong',t:'令尊的名字，會從那份紀錄裡被拿掉。這是檢方欠他的。'},
+  {c:'zhou',m:'sad',t:'……謝謝。我會親口告訴他。'},
+  {c:'lin',m:'happy',t:'王律師！我是林曉晴。沐樺總務部的大家，叫我送花過來。'},
+  {c:'wu',m:'happy',t:'還有我，吳承翰。……兩次都是你救了我。這次，換我們來說聲謝謝。'},
+  {c:'zhe',m:'happy',t:'小安，爸說晚上煮火鍋。律師也一起來吧。'},
+  {c:'an',m:'happy',t:'律師，曜鴞、霓垣、下棋的人……全部結束了呢。'},
+  {c:'zhou',m:'think',t:'嗯。不過，午夜的檔案室裡，永遠還有下一份卷宗。'},
+  {c:'zhou',m:'happy',t:'總會有人，需要有人站在他旁邊。'},
+  {scene:'午夜檔案室',sub:'全案終結　感謝你一路陪王小棒走到這裡'},
+  {end:1}
+ ]
+ }
+},
 /* ---------- 生活法律小案件（每案約 5 分鐘；mini:1 不計入主線解鎖與全破成就，隨時可玩；blog＝對應的部落格文章） ---------- */
 {id:'m1',mini:1,no:'116年度易字第1102號',name:'撿到的錢包',charge:'侵占遺失物（刑法第337條）',def:'簡家豪',
  blog:'https://cashkingw.blogspot.com/2026/10/_3.html',blogT:'撿到錢包不還犯法嗎？侵占遺失物與拾得報酬',
@@ -3535,13 +3767,13 @@ function show(which){
 function unlocked(i){return i===0||!!CASES[i].mini||!!P.done[CASES[i-1].id]}   // 生活法律小案件隨時可玩
 function renderCases(){
   renderCareer();
-  const PARTS={0:'第一部　午夜檔案室',5:'第二部　霓虹的陰影',10:'番外篇　新的委託'};
+  const PARTS={0:'第一部　午夜檔案室',5:'第二部　霓虹的陰影',10:'番外篇　新的委託',12:'終章　午夜的棋手'};
   const M0=CASES.findIndex(c=>c.mini);if(M0>=0)PARTS[M0]='生活法律小案件　每案約 5 分鐘・隨時可玩';
   $('cases').innerHTML=CASES.map((c,i)=>{
     const done=P.done[c.id], open=unlocked(i);
     const tag=done?`<span class="stamp">結案<br>${done}</span><span class="tag done">已結案・評價 ${done}</span>`:open?'<span class="tag open">可開庭</span>':'<span class="tag">完成前一案後開放</span>';
     const card=`<button class="cc" type="button" data-i="${i}" ${open?'':'disabled'}>
-      <span class="no"><span>${c.mini?'小案件'+['一','二','三','四','五','六','七','八','九','十'][i-M0]:'第'+['一','二','三','四','五','六','七','八','九','十','十一','十二'][i]+'案'}　${c.no}</span></span>
+      <span class="no"><span>${c.mini?'小案件'+['一','二','三','四','五','六','七','八','九','十'][i-M0]:(c.id==='c13'?'終章':'第'+['一','二','三','四','五','六','七','八','九','十','十一','十二','十三'][i]+'案')}　${c.no}</span></span>
       <span class="ttl">${c.name}</span>
       <span class="chg">${c.charge}・被告 ${c.def}</span>
       <span class="chg">${c.sum}</span>
@@ -3600,10 +3832,11 @@ const ACH=[
   ['part1','📁','午夜檔案室','完成第一部（第一～五案）'],
   ['part2','🌃','霓虹的陰影','完成第二部（第六～十案）'],
   ['c10','🤝','並肩作戰','替王小咪檢察官洗清罪名'],
-  ['all','🏛️','全案終結','完成全部十二個案件'],
+  ['all','🏛️','全案終結','完成全部十三個案件（含終章）'],
   ['laws20','📖','法律通','法典收錄 20 條'],
   ['lawsAll','📚','活法典','法典收錄全部法條'],
-  ['allS','👑','傳說辯護人','十二案全部 S 評價'],
+  ['allS','👑','傳說辯護人','十三案全部 S 評價'],
+  ['finale','♟️','將軍','終章：揭穿午夜的棋手'],
   ['chal','🔥','鐵面辯護人','挑戰模式打贏一案（信任 3、不能用提示）'],
   ['chalS','⚔️','無懈可擊','挑戰模式拿到 S 評價'],
   ['daily3','📅','三日不輟','今日法庭連續答題 3 天'],
@@ -3630,6 +3863,7 @@ function checkAch(rank){
   if([0,1,2,3,4].every(done))u('part1');
   if([5,6,7,8,9].every(done))u('part2');
   if(C.id==='c10')u('c10');
+  if(C.id==='c13')u('finale');
   if(CASES.every((c,i)=>c.mini||done(i)))u('all');
   if(P.laws.length>=20)u('laws20');
   if(P.laws.length>=LAW_ORDER.length)u('lawsAll');
@@ -4630,5 +4864,496 @@ body.fx4on .modal,body.fx4on .achToast{z-index:80 !important}
 
 </script>
 <!--/FX4-->
+
+<!--FX5-->
+<script>
+/* ================= fx5：大進化（2026-12-16） =================
+   畫面：雨夜窗光（事務所／大廳）、頂光聚光、對話框紙紋與金框、證物卡質感、每案章節標題卡（卷宗翻開）、場景轉場（翻頁＋燈光閃爍）。
+   動畫：依站位滑入（辯方左、檢方右、證人席下）、說話時輕微晃動、拍桌衝擊（前景彈跳＋衝擊波＋紙屑）、取得證物飛進證物袋、打字機標點停頓。
+   流暢：預載立繪／背景並 decode、文字用單一 text node 追加（不重排整段）、自動播放、快進、對話紀錄（Backlog）、手機上滑開紀錄、回標題時清掉計時器。
+   故事：每案結案後的「事件之後」短場景（埋終章伏筆）、終章 c13（資料在 CASES 內）、人物檔案（結案解鎖、終章後揭露真相）。
+   ?fx5=0 關閉本區塊（終章案件資料仍在）。 */
+(() => {
+  const Q = new URLSearchParams(location.search);
+  if (Q.get('fx5') === '0') return;
+  const $ = id => document.getElementById(id);
+  let RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (Q.get('fxmotion') === '1') RM = false;
+  const F = window.__fx5 = { auto: false, skip: false, hold: false, pend: null, line: 0, run: 0, log: [], timers: new Set() };
+  const later = (fn, ms) => { const r = F.run; const t = setTimeout(() => { F.timers.delete(t); if (r === F.run) fn(); }, ms); F.timers.add(t); return t; };
+  const clearAll = () => { F.timers.forEach(t => clearTimeout(t)); F.timers.clear(); };
+
+  /* ---------------- CSS ---------------- */
+  const NOISE = "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .9  0 0 0 0 .8  0 0 0 0 .6  0 0 0 .07 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>\")";
+  const css = `
+/* ---- 雨夜窗光：事務所與大廳 ---- */
+.fx5rain,.fx5win{position:absolute;inset:0;pointer-events:none;display:none}
+.stage[data-pos="lobby"] .fx5rain,.stage[data-pos="office"] .fx5rain,.stage[data-pos="lobby"] .fx5win,.stage[data-pos="office"] .fx5win{display:block}
+.fx5win{z-index:1;mix-blend-mode:screen;opacity:.55;background:
+  linear-gradient(90deg,transparent 0 47.6%,rgba(0,0,0,.55) 47.6% 48.6%,transparent 48.6%),
+  linear-gradient(0deg,transparent 0 54%,rgba(0,0,0,.5) 54% 55.2%,transparent 55.2%),
+  radial-gradient(ellipse 30% 42% at 30% 34%,rgba(120,160,220,.32),transparent 70%),
+  radial-gradient(ellipse 22% 30% at 74% 28%,rgba(240,190,120,.16),transparent 70%);animation:fx5win 9s ease-in-out infinite alternate}
+@keyframes fx5win{from{opacity:.42;transform:translateX(-.6%)}to{opacity:.62;transform:translateX(.6%)}}
+.fx5rain{z-index:3;overflow:hidden;opacity:.5;mix-blend-mode:screen}
+.fx5rain i{position:absolute;left:-20%;right:-20%;top:-60%;height:220%;background:repeating-linear-gradient(103deg,transparent 0 13px,rgba(190,210,240,.16) 13px 14px,transparent 14px 31px);animation:fx5fall .9s linear infinite}
+.fx5rain i+i{opacity:.55;background-size:auto;background:repeating-linear-gradient(98deg,transparent 0 21px,rgba(200,220,255,.12) 21px 22px,transparent 22px 47px);animation-duration:1.4s}
+@keyframes fx5fall{from{transform:translate3d(0,-12%,0)}to{transform:translate3d(-4%,12%,0)}}
+.fx5drip{position:absolute;inset:0;z-index:4;pointer-events:none;display:none;background:radial-gradient(circle at 18% 22%,rgba(255,255,255,.07) 0 2px,transparent 3px),radial-gradient(circle at 62% 14%,rgba(255,255,255,.06) 0 2px,transparent 3px),radial-gradient(circle at 81% 41%,rgba(255,255,255,.05) 0 1.5px,transparent 3px);background-size:180px 140px;animation:fx5drip 6s linear infinite}
+.stage[data-pos="lobby"] .fx5drip,.stage[data-pos="office"] .fx5drip{display:block}
+@keyframes fx5drip{from{background-position:0 0}to{background-position:0 140px}}
+/* ---- 頂光聚光（法庭內） ---- */
+.fx5spot{position:absolute;inset:0;z-index:3;pointer-events:none;mix-blend-mode:screen;opacity:.75;
+  background:conic-gradient(from 180deg at 50% -8%,transparent 0 167deg,rgba(255,228,170,.10) 172deg,rgba(255,236,190,.16) 180deg,rgba(255,228,170,.10) 188deg,transparent 193deg),
+  radial-gradient(ellipse 22% 9% at 50% 88%,rgba(255,226,160,.16),transparent 70%);animation:fx5spot 7s ease-in-out infinite}
+.stage[data-pos="lobby"] .fx5spot,.stage[data-pos="office"] .fx5spot{display:none}
+@keyframes fx5spot{0%,100%{opacity:.7}46%{opacity:.82}48%{opacity:.6}50%{opacity:.8}}
+/* ---- 場景轉場：燈光閃爍 ---- */
+.stage.fx5flick::before{content:"";position:absolute;inset:0;z-index:8;pointer-events:none;background:#000;animation:fx5flick .55s steps(1) forwards}
+@keyframes fx5flick{0%{opacity:.85}18%{opacity:.2}30%{opacity:.7}44%{opacity:.05}60%{opacity:.35}100%{opacity:0}}
+/* ---- 場景標題卡：翻頁 ---- */
+.scene.fx5scene{background:#0b0908 ${NOISE};perspective:900px;animation:none}
+.scene.fx5scene .fx5pg{display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 34px;border-top:1px solid rgba(208,165,76,.45);border-bottom:1px solid rgba(208,165,76,.45);transform-origin:0 50%;animation:fx5turn .7s cubic-bezier(.2,.8,.25,1) both}
+.scene.fx5scene .fx5pg::after{content:"";width:46px;height:2px;background:var(--seal,#c8352a);opacity:.8}
+@keyframes fx5turn{from{opacity:0;transform:rotateY(-70deg) translateX(-30px)}to{opacity:1;transform:none}}
+.scene.fx5scene.out .fx5pg{animation:fx5turnOut .35s ease-in both}
+@keyframes fx5turnOut{to{opacity:0;transform:rotateY(55deg) translateX(30px)}}
+/* ---- 章節標題卡：卷宗翻開 ---- */
+.fx5chap{position:absolute;inset:0;z-index:12;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 40%,#2a1f17,#070504 75%);cursor:pointer;perspective:1100px;overflow:hidden}
+.fx5chap .fol{position:relative;width:min(78%,560px);aspect-ratio:1.55;background:#d9c7a2 ${NOISE};border-radius:4px 10px 10px 4px;box-shadow:0 30px 60px rgba(0,0,0,.6),inset 0 0 0 1px rgba(90,60,20,.4);color:#2a1d10;padding:6% 8%;display:flex;flex-direction:column;justify-content:center;gap:8px;animation:fx5folIn .6s cubic-bezier(.2,1.1,.3,1) both}
+.fx5chap .fol::before{content:"";position:absolute;inset:0;border-radius:4px 10px 10px 4px;background:linear-gradient(135deg,#7a2a22,#4a1612) ${NOISE};transform-origin:0 50%;box-shadow:inset 0 0 0 2px rgba(240,200,120,.25);animation:fx5cover 1.1s .45s cubic-bezier(.6,0,.3,1) forwards;backface-visibility:hidden}
+.fx5chap .fol::after{content:"卷宗";position:absolute;left:8%;top:12%;font:900 14px/1 var(--f-display,serif);letter-spacing:.5em;color:rgba(240,210,150,.85);animation:fx5fade .2s .9s forwards}
+@keyframes fx5folIn{from{opacity:0;transform:translateY(30px) rotateX(18deg) scale(.92)}to{opacity:1;transform:none}}
+@keyframes fx5cover{to{transform:rotateY(-168deg);opacity:.0}}
+@keyframes fx5fade{to{opacity:0}}
+.fx5chap small{font:700 13px/1 var(--f-hand,serif);letter-spacing:.3em;color:#7a2a22}
+.fx5chap b{font:900 clamp(24px,5vw,44px)/1.15 var(--f-display,serif);letter-spacing:.12em}
+.fx5chap p{margin:0;font:600 clamp(12px,1.8vw,15px)/1.6 var(--f-hand,serif);color:#4a3a26}
+.fx5chap .stp{position:absolute;right:7%;bottom:12%;border:3px solid #b0242e;color:#b0242e;font:900 clamp(16px,2.6vw,24px)/1 var(--f-display,serif);padding:8px 12px;letter-spacing:.2em;transform:rotate(-12deg) scale(2.4);opacity:0;animation:fx5stamp .3s 1.45s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes fx5stamp{to{opacity:.85;transform:rotate(-12deg) scale(1)}}
+.fx5chap .tap{position:absolute;bottom:4%;left:0;right:0;text-align:center;font-size:12px;letter-spacing:.3em;color:rgba(240,220,180,.55);animation:fx5blink 1.2s infinite alternate}
+@keyframes fx5blink{from{opacity:.25}to{opacity:.8}}
+.fx5chap.out{animation:fx5chapOut .45s ease-in forwards}
+@keyframes fx5chapOut{to{opacity:0;transform:scale(1.06)}}
+.fx5chap.fin .fol{background-color:#cfc3ad}.fx5chap.fin .fol::before{background:linear-gradient(135deg,#1c1c22,#050507) ${NOISE}}
+/* ---- 依站位滑入、說話晃動 ---- */
+.stage[data-pos="def"] .char.enter{animation:fx5inL .34s cubic-bezier(.2,.9,.3,1)}
+.stage[data-pos="pros"] .char.enter{animation:fx5inR .34s cubic-bezier(.2,.9,.3,1)}
+.stage[data-pos="stand"] .char.enter,.stage[data-pos="bench"] .char.enter{animation:fx5inU .36s cubic-bezier(.2,.9,.3,1)}
+.stage[data-pos="lobby"] .char.enter,.stage[data-pos="office"] .char.enter{animation:fx5inF .4s ease-out}
+@keyframes fx5inL{from{opacity:0;transform:translateX(-62%)}to{opacity:1;transform:translateX(-50%)}}
+@keyframes fx5inR{from{opacity:0;transform:translateX(-38%)}to{opacity:1;transform:translateX(-50%)}}
+@keyframes fx5inU{from{opacity:0;transform:translate(-50%,7%)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes fx5inF{from{opacity:0;transform:translateX(-50%) scale(.97);filter:blur(3px) drop-shadow(0 10px 18px rgba(0,0,0,.45))}to{opacity:1;transform:translateX(-50%)}}
+.char.talking img{animation:fx5talk .62s ease-in-out infinite alternate}
+@keyframes fx5talk{0%{transform:rotate(-.35deg) translateY(0)}50%{transform:rotate(.15deg) translateY(-.5%)}100%{transform:rotate(.4deg) translateY(-.2%)}}
+/* ---- 拍桌衝擊 ---- */
+.stage.fx5slam .fg{animation:fx5slam .38s cubic-bezier(.3,1.8,.5,1)}
+@keyframes fx5slam{0%{transform:translateY(0)}25%{transform:translateY(1.6%) scaleY(.99)}60%{transform:translateY(-.6%)}100%{transform:none}}
+.fx5ring{position:absolute;left:50%;top:80%;z-index:7;width:12%;aspect-ratio:3;border-radius:50%;border:3px solid rgba(255,236,190,.85);transform:translate(-50%,-50%) scale(.2);pointer-events:none;animation:fx5ring .5s ease-out forwards}
+@keyframes fx5ring{to{transform:translate(-50%,-50%) scale(5);opacity:0;border-width:1px}}
+.fx5bit{position:absolute;left:50%;top:80%;z-index:7;width:9px;height:12px;background:#efe6d2;pointer-events:none;border-radius:1px;animation:fx5bit .8s cubic-bezier(.2,.7,.4,1) forwards}
+@keyframes fx5bit{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+.fx5bam{position:absolute;left:50%;top:70%;z-index:7;pointer-events:none;font:900 clamp(22px,4vw,40px)/1 var(--f-display,serif);color:#fff2c8;-webkit-text-stroke:2px #5a1010;letter-spacing:.1em;transform:translate(-50%,-50%) rotate(-8deg) scale(.4);animation:fx5bam .55s cubic-bezier(.3,1.7,.5,1) forwards}
+@keyframes fx5bam{60%{transform:translate(-50%,-60%) rotate(-8deg) scale(1.1);opacity:1}100%{transform:translate(-50%,-75%) rotate(-8deg) scale(1);opacity:0}}
+/* ---- 證物飛入證物袋 ---- */
+.fx5fly{position:fixed;left:0;top:0;z-index:40;width:74px;height:74px;border-radius:8px;background:#f1e8d6;box-shadow:0 0 0 2px #d0a54c,0 0 30px 6px rgba(255,214,120,.55);display:grid;place-items:center;pointer-events:none;will-change:transform,opacity}
+.fx5fly svg{width:52px;height:52px}
+#btnEv.fx5got{animation:fx5got .6s cubic-bezier(.3,1.8,.5,1)}
+@keyframes fx5got{40%{transform:scale(1.22);box-shadow:0 0 18px rgba(255,214,120,.8)}}
+/* ---- 對話框質感 ---- */
+.box{background:${NOISE},linear-gradient(180deg,#261e17,#140f0c)}
+.box .fx5frame{position:absolute;inset:5px;border:1px solid rgba(208,165,76,.22);border-radius:4px;pointer-events:none}
+.box .fx5frame::before,.box .fx5frame::after{content:"";position:absolute;width:18px;height:18px;border:2px solid rgba(208,165,76,.55)}
+.box .fx5frame::before{left:-2px;top:-2px;border-right:0;border-bottom:0}.box .fx5frame::after{right:-2px;bottom:-2px;border-left:0;border-top:0}
+.text{text-shadow:0 1px 0 rgba(0,0,0,.6)}
+.name.fx5nm{animation:fx5nm .3s cubic-bezier(.2,1.2,.4,1)}
+@keyframes fx5nm{from{opacity:0;transform:translateX(-14px) skewX(-8deg)}to{opacity:1;transform:none}}
+.fx5bar{position:absolute;right:10px;top:-13px;display:flex;gap:6px;z-index:2}
+.fx5bar button{font:700 12px/1 var(--f-hand,serif);letter-spacing:.12em;padding:5px 9px;border-radius:3px;background:#1b1511;color:#cdb98e;border:1px solid #6a5434;min-height:0;touch-action:manipulation}
+.fx5bar button.on{background:#7a1a22;border-color:#c0303a;color:#fff}
+.fx5bar button:hover{border-color:var(--brass)}
+#game[hidden] .fx5bar{display:none}
+/* ---- 證物卡質感 ---- */
+.ev{position:relative;background:linear-gradient(160deg,#34291f,#221a14);box-shadow:inset 0 1px 0 rgba(255,230,180,.08),0 3px 8px rgba(0,0,0,.35);transition:transform .18s,box-shadow .18s,border-color .18s}
+.ev:hover{transform:translateY(-3px);box-shadow:inset 0 1px 0 rgba(255,230,180,.12),0 8px 16px rgba(0,0,0,.45)}
+.ev svg{filter:drop-shadow(0 2px 2px rgba(0,0,0,.5))}
+.ev.sel{background:linear-gradient(160deg,#4a3a24,#2e2418);box-shadow:0 0 0 1px var(--brass),0 0 16px rgba(208,165,76,.35)}
+.ev::before{content:"";position:absolute;top:0;right:0;border:7px solid transparent;border-top-color:rgba(208,165,76,.55);border-right-color:rgba(208,165,76,.55)}
+.detail{background:${NOISE},linear-gradient(180deg,#2b231b,#1d1712);border-radius:4px;padding:12px;border-left:3px solid var(--brass)}
+/* ---- Backlog／人物檔案 ---- */
+#fx5log .sheet,#fx5prof .sheet{max-height:86vh}
+.fx5lines{display:flex;flex-direction:column;gap:8px;overflow:auto;max-height:64vh;padding-right:4px}
+.fx5lines div{padding:8px 10px;border-left:2px solid #6a5434;background:rgba(255,255,255,.02);font-family:var(--f-hand,serif);line-height:1.6}
+.fx5lines div b{display:block;font-size:12px;letter-spacing:.15em;color:var(--brass);margin-bottom:2px}
+.fx5lines div.t{border-left-color:#3a74d0}.fx5lines div.t b{color:#8fb6f0}
+.fx5lines div.q{border-left-color:#b0242e}
+.fx5ppl{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.fx5ppl button{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 4px 8px;background:linear-gradient(170deg,#30261d,#1d1611);border:1px solid var(--line,#4a3a2a);border-radius:4px;font-size:12px;overflow:hidden}
+.fx5ppl button img{width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 8%;border-radius:3px;background:#120e0b}
+.fx5ppl button.lock img{filter:brightness(0) drop-shadow(0 0 1px rgba(208,165,76,.6));opacity:.55}
+.fx5ppl button.sel{border-color:var(--brass);box-shadow:0 0 12px rgba(208,165,76,.35)}
+.fx5ppl button.new::after{content:"新";position:absolute;top:4px;right:4px;font-size:10px;background:var(--brass);color:#1d140a;padding:0 4px;border-radius:2px}
+.fx5pd{display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:start;background:${NOISE},#201912;border-radius:4px;padding:12px;border-left:3px solid var(--brass)}
+.fx5pd img{width:120px;aspect-ratio:3/4;object-fit:cover;object-position:50% 0;border-radius:3px;background:#120e0b}
+.fx5pd b{font:900 18px/1.3 var(--f-display,serif);letter-spacing:.12em;color:var(--brass)}
+.fx5pd small{display:block;color:var(--muted,#a99);letter-spacing:.1em;margin:2px 0 8px}
+.fx5pd p{margin:0 0 6px;line-height:1.7;font-family:var(--f-hand,serif)}
+.fx5pd p.rev{color:#f0c9a0;border-top:1px dashed rgba(208,165,76,.35);padding-top:6px}
+@media (max-width:560px){.fx5pd{grid-template-columns:84px 1fr}.fx5pd img{width:84px}.fx5bar button{padding:5px 7px}}
+@media (prefers-reduced-motion: reduce){.fx5rain i,.fx5drip,.fx5win,.fx5spot{animation:none}}
+`;
+  const st = document.createElement('style'); st.id = 'fx5css'; st.textContent = css; document.head.appendChild(st);
+
+  /* ---------------- 舞台圖層 ---------------- */
+  const stage = $('stage');
+  const layer = (cls, html) => { const d = document.createElement('div'); d.className = cls; if (html) d.innerHTML = html; stage.insertBefore(d, $('fg')); return d; };
+  layer('fx5win'); layer('fx5spot'); layer('fx5rain', '<i></i><i></i>'); layer('fx5drip');
+  { const fr = document.createElement('div'); fr.className = 'fx5frame'; $('box').prepend(fr); }
+
+  /* ---------------- 控制列：紀錄／自動／快進 ---------------- */
+  const bar = document.createElement('div'); bar.className = 'fx5bar';
+  bar.innerHTML = '<button type="button" data-k="log" title="對話紀錄（B）">紀錄</button><button type="button" data-k="auto" title="自動播放（A）">自動</button><button type="button" data-k="skip" title="快進（S）">快進</button>';
+  $('box').appendChild(bar);
+  bar.addEventListener('click', e => {
+    e.stopPropagation();
+    const k = e.target.closest('button')?.dataset.k; if (!k) return;
+    if (k === 'log') openLog(); else if (k === 'auto') setAuto(!F.auto); else setSkip(!F.skip);
+  });
+  const syncBar = () => { bar.querySelector('[data-k=auto]').classList.toggle('on', F.auto); bar.querySelector('[data-k=skip]').classList.toggle('on', F.skip); };
+  function setAuto(v) { F.auto = v; if (v) F.skip = false; syncBar(); kick(); }
+  function setSkip(v) { F.skip = v; if (v) F.auto = false; syncBar(); if (v && typing) finishType(); kick(); }
+  F.setAuto = setAuto; F.setSkip = setSkip;
+  // 目前這句已顯示完畢、正在等待點擊 → 依模式排程自動前進（用行號 token 避免與手動點擊重複前進）
+  function kick() {
+    if (!(F.auto || F.skip) || typing || mode !== 'dialog' || !waiting) return;
+    const tk = F.line, len = (fullText || '').length;
+    later(() => { if (tk === F.line && mode === 'dialog' && waiting && !typing && (F.auto || F.skip)) advance(); }, F.skip ? 90 : 900 + len * 55);
+  }
+
+  /* ---------------- 打字機：標點停頓、單一 text node 追加 ---------------- */
+  const PAUSE = { '，': 140, '、': 120, '；': 170, '：': 150, '。': 270, '！': 270, '？': 270, '!': 230, '?': 230, '…': 75, '—': 60, '」': 40, '）': 40 };
+  type = function (text, cls, done) {
+    clearTimeout(typing);
+    const el = $('text'); el.className = 'text' + (cls ? ' ' + cls : '');
+    if (/^[（(]/.test(text)) el.classList.add('thought');
+    fullText = text; el.textContent = ''; const node = document.createTextNode(''); el.appendChild(node);
+    $('nextMark').hidden = true; $('char').classList.add('talking');
+    type.done = done;
+    if (F.skip) { node.data = text; typing = setTimeout(finishType, 16); return; }
+    let i = 0; const n = text.length;
+    const tick = () => {
+      if (i >= n) { finishType(); return; }
+      const ch = text[i++]; node.appendData(ch);
+      if (i % 2 && ch.trim()) sfx.blip();
+      typing = setTimeout(tick, i >= n ? 0 : (PAUSE[ch] || 26));
+    };
+    typing = setTimeout(tick, 0);
+  };
+  const _finishType = finishType;
+  finishType = function () { _finishType(); kick(); };
+
+  /* ---------------- 對話紀錄 Backlog ---------------- */
+  const logPush = (cls, n, t) => { const L = F.log, last = L[L.length - 1]; if (last && last.t === t && last.n === n) return; L.push({ cls, n, t }); if (L.length > 300) L.shift(); };
+  const modal = (id, title) => {
+    const m = document.createElement('div'); m.className = 'modal'; m.id = id; m.hidden = true;
+    m.innerHTML = `<div class="sheet" role="dialog" aria-label="${title}"><h2><span>${title}</span><button class="chip" type="button" data-close>關閉</button></h2><div class="fx5body"></div></div>`;
+    m.addEventListener('click', e => { if (e.target === m || e.target.closest('[data-close]')) m.hidden = true; });
+    document.body.appendChild(m); return m;
+  };
+  const logM = modal('fx5log', '對話紀錄');
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  function openLog() {
+    if (typing) finishType();
+    const b = logM.querySelector('.fx5body');
+    b.innerHTML = '<div class="fx5lines">' + (F.log.length ? F.log.map(x => `<div class="${x.cls}"><b>${esc(x.n)}</b>${esc(x.t).replace(/\n/g, '<br>')}</div>`).join('') : '<div>還沒有對話。</div>') + '</div>';
+    logM.hidden = false; const ls = b.firstChild; ls.scrollTop = ls.scrollHeight;
+    logM.querySelector('[data-close]').focus({ preventScroll: true });
+  }
+  F.openLog = openLog;
+
+  /* ---------------- 事件之後：每案結案短場景（終章伏筆） ---------------- */
+  const AFTER = {
+    c1: [{ scene: '事件之後', sub: '沐樺大樓　一樓大廳' }, { loc: 'lobby' },
+      { c: 'an', m: 'happy', t: '律師！第一件刑事案，贏了！' },
+      { c: 'zhou', m: 'think', t: '（沐樺大樓……十八年了。沒想到會用這種方式回來。）' },
+      { c: 'an', m: 'think', t: '律師？你在看大廳的公告欄？' },
+      { c: 'zhou', t: '那天三樓停電維修，是誰申請的？' },
+      { c: 'an', t: '公告上寫「資安部申請，配合監控系統升級」。怎麼了嗎？' },
+      { c: 'zhou', m: 'think', t: '（剛好停電，剛好監視器失效。……巧合嗎？）' }],
+    c2: [{ scene: '事件之後', sub: '王小棒律師事務所' }, { loc: 'office' },
+      { c: 'an', m: 'think', t: '寄假通知的人，把沐樺的付款流程摸得一清二楚。副本寄給誰、幾天內會簽核，全都知道。' },
+      { c: 'zhou', t: '像是看過沐樺內部文件的人。' },
+      { c: 'an', m: 'sweat', t: '曜鴞在沐樺裡面有內應？' },
+      { c: 'zhou', m: 'think', t: '現在還說不準。……先把這件事記進卷宗裡。' }],
+    c3: [{ scene: '事件之後', sub: '地方法院　走廊' }, { loc: 'lobby' },
+      { c: 'an', m: 'sad', t: '何伯伯回家了。可是像那樣半夜問到天亮……還會有下一個人被這樣問嗎？' },
+      { c: 'zhou', t: '所以錄音、夜間詢問的規定，才要一條一條守住。' },
+      { c: 'an', m: 'think', t: '律師，你好像特別在意「紀錄」。' },
+      { c: 'zhou', m: 'think', t: '紀錄不會說話。拿著紀錄的人，可以讓它說出任何話。' }],
+    c4: [{ scene: '事件之後', sub: '巷口的麵攤' }, { loc: 'lobby' },
+      { c: 'zhe', m: 'happy', t: '小安，謝謝你找來這麼好的律師。' },
+      { c: 'an', m: 'happy', t: '哥，是律師自己願意接的啦！' },
+      { c: 'an', m: 'sad', t: '……可是我一直想不通。爸當年生意週轉不靈，曜鴞的人第二天就找上門。他們怎麼會知道？' },
+      { c: 'zhou', m: 'think', t: '（曜鴞手上，有它不該有的名單。是誰給的？）' }],
+    c5: [{ scene: '事件之後', sub: '同日　深夜　王小棒律師事務所' }, { loc: 'office' },
+      { c: 'an', m: 'think', t: '律師，那封匿名信……是印出來的字，連筆跡都沒有。' },
+      { c: 'zhou', t: '寄信的人很小心。但只要是人做的事，總會留下什麼。' },
+      { c: 'an', t: '那我們把它收好吧。總有一天用得上。' },
+      { c: 'zhou', m: 'think', t: '（真正下棋的人……你在看著我，對吧。）' }],
+    c6: [{ scene: '事件之後', sub: '地方法院　大廳' }, { loc: 'lobby' },
+      { c: 'zheng', m: 'happy', t: '律師，謝謝你。我一直以為電話裡真的是財務長……' },
+      { c: 'an', m: 'think', t: 'AI 要合成一個人的聲音，需要很多錄音當樣本吧？' },
+      { c: 'zhou', t: '沐樺的電話錄音，存在誰的系統裡？' },
+      { c: 'an', t: '資安部。葛志遠說過，「每一封郵件、每一通電話，都逃不過我的系統」。' },
+      { c: 'zhou', m: 'think', t: '（逃不過他的系統……換句話說，全都在他手上。）' }],
+    c7: [{ scene: '事件之後', sub: '王小棒律師事務所' }, { loc: 'office' },
+      { c: 'zhe', m: 'happy', t: '又被律師救了一次。我是不是該在事務所掛一面錦旗？' },
+      { c: 'an', m: 'think', t: '霓垣刪資料、再找人頂罪，這個手法跟曜鴞好像。' },
+      { c: 'zhou', m: 'think', t: '像是同一本教科書教出來的。有人在教他們怎麼做。' }],
+    c8: [{ scene: '事件之後', sub: '深夜的十字路口' }, { loc: 'lobby' },
+      { c: 'bo', m: 'happy', t: '律師，我今天又開始送餐了。這個路口，我會一直停下來看看。' },
+      { c: 'an', m: 'think', t: '戴少廷的爸爸是霓垣的董事。事故一發生，就有人替他把行車紀錄刪得乾乾淨淨。' },
+      { c: 'zhou', m: 'think', t: '乾淨得太快了。像是有人早就準備好劇本。' }],
+    c9: [{ scene: '事件之後', sub: '王小棒律師事務所' }, { loc: 'office' },
+      { c: 'fan', m: 'normal', t: '律師，我決定公開錄音的前一天，收到一封信，叫我「不要多事」。' },
+      { c: 'an', m: 'shock', t: '信？' },
+      { c: 'fan', t: '列印的字，沒有署名。我已經交給檢方了。' },
+      { c: 'zhou', m: 'think', t: '（列印的匿名信……跟我抽屜裡那一封，是同一個人嗎？）' }],
+    c10: [{ scene: '事件之後', sub: '地檢署　走廊' }, { loc: 'lobby' },
+      { c: 'pros', m: 'normal', t: '王律師。沈靜文在偵訊時說了一句話：「霓垣的資料，是有人賣給我的。」' },
+      { c: 'zhong', t: '她不肯說是誰。只說——「那個人，從來不站上棋盤。」' },
+      { c: 'zhou', m: 'shock', t: '棋盤……' },
+      { c: 'pros', m: 'angry', t: '曜鴞、霓垣，背後還有人。這件事，檢方不會放手。' }],
+    c11: [{ scene: '事件之後', sub: '拳館門口' }, { loc: 'lobby' },
+      { c: 'an', m: 'happy', t: '律師，你最近比較常笑了耶。' },
+      { c: 'zhou', m: 'happy', t: '是嗎。' },
+      { c: 'an', m: 'think', t: '剛認識你的時候，你看卷宗的表情，好像在找一個很久以前的答案。' },
+      { c: 'zhou', m: 'think', t: '……也許，我真的在找。' }],
+    c12: [{ scene: '事件之後', sub: '王小棒律師事務所　信箱前' }, { loc: 'office' },
+      { c: 'an', m: 'sweat', t: '律師……最近事務所的信箱，好像有人翻過。信封的封口都皺皺的。' },
+      { c: 'zhou', m: 'think', t: '翻信箱？' },
+      { c: 'an', m: 'sweat', t: '可能是我想太多啦。' },
+      { c: 'zhou', t: '……下班不要一個人走。有事馬上打給我。' },
+      { c: 'an', m: 'happy', t: '知道了，律師好囉唆。' },
+      { c: 'zhou', m: 'think', t: '（地檢署下個月要合併追查曜鴞和霓垣的帳冊。如果有人坐不住，就是現在。）' }]
+  };
+  F.AFTER = AFTER;
+
+  /* ---------------- 演出小工具 ---------------- */
+  function slam() {
+    if (RM) return;
+    stage.classList.remove('fx5slam'); void stage.offsetWidth; stage.classList.add('fx5slam');
+    const ring = document.createElement('div'); ring.className = 'fx5ring'; stage.appendChild(ring);
+    const bam = document.createElement('div'); bam.className = 'fx5bam'; bam.textContent = '砰！'; stage.appendChild(bam);
+    const bits = [];
+    for (let k = 0; k < 7; k++) {
+      const b = document.createElement('i'); b.className = 'fx5bit';
+      b.style.cssText = `--x:${(Math.random() * 2 - 1) * 180}px;--y:${-60 - Math.random() * 120}px;--r:${(Math.random() * 2 - 1) * 400}deg`;
+      stage.appendChild(b); bits.push(b);
+    }
+    setTimeout(() => { ring.remove(); bam.remove(); bits.forEach(b => b.remove()); stage.classList.remove('fx5slam'); }, 850);
+  }
+  function flyEv(key) {
+    const e = C && C.ev[key]; if (!e) return;
+    const tgt = $('btnEv'); if (RM || !tgt || tgt.hidden) return;
+    const s = stage.getBoundingClientRect(), t = tgt.getBoundingClientRect();
+    const d = document.createElement('div'); d.className = 'fx5fly'; d.innerHTML = `<svg viewBox="0 0 48 48">${ICON[e.i] || ICON.doc}</svg>`;
+    document.body.appendChild(d);
+    const x0 = s.left + s.width / 2 - 37, y0 = s.top + s.height * .42 - 37, x1 = t.left + t.width / 2 - 37, y1 = t.top + t.height / 2 - 37;
+    const a = d.animate([
+      { transform: `translate(${x0}px,${y0 + 40}px) scale(.3) rotate(-25deg)`, opacity: 0 },
+      { transform: `translate(${x0}px,${y0}px) scale(1.25) rotate(4deg)`, opacity: 1, offset: .3 },
+      { transform: `translate(${x0}px,${y0}px) scale(1) rotate(0)`, opacity: 1, offset: .55 },
+      { transform: `translate(${x1}px,${y1}px) scale(.25) rotate(18deg)`, opacity: .3 }
+    ], { duration: 1150, easing: 'cubic-bezier(.4,0,.2,1)' });
+    a.onfinish = () => { d.remove(); tgt.classList.remove('fx5got'); void tgt.offsetWidth; tgt.classList.add('fx5got'); setTimeout(() => tgt.classList.remove('fx5got'), 650); };
+  }
+  F.slam = slam; F.flyEv = flyEv;
+  let lastName = '';
+
+  /* ---------------- 章節標題卡 ---------------- */
+  const CN = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十', '十一', '十二', '十三'];
+  function chapCard(i) {
+    const c = CASES[i]; const M0 = CASES.findIndex(x => x.mini);
+    const lab = c.id === 'c13' ? '終章' : c.mini ? '生活法律小案件　' + CN[i - M0] : '第' + CN[i] + '案';
+    const part = c.id === 'c13' ? '　午夜的棋手' : (!c.mini && i < 5) ? '　第一部' : (!c.mini && i < 10) ? '　第二部' : (!c.mini ? '　番外篇' : '');
+    const d = document.createElement('div'); d.className = 'fx5chap' + (c.id === 'c13' ? ' fin' : '');
+    d.innerHTML = `<div class="fol"><small>${lab}${part}</small><b>${esc(c.name)}</b><p>${esc(c.no)}</p><p>${esc(c.charge)}</p><p>被告　${esc(c.def)}</p><span class="stp">開庭</span></div><div class="tap">點一下開始</div>`;
+    stage.appendChild(d);
+    try { sfx.page(); } catch (e) { }
+    if (!RM) setTimeout(() => { try { sfx.stamp(); } catch (e) { } }, 1500);
+    F.hold = true;
+    let gone = false;
+    const go = () => {
+      if (gone) return; gone = true; d.classList.add('out');
+      setTimeout(() => { d.remove(); F.hold = false; const p = F.pend; F.pend = null; if (p) exec(p); }, RM ? 0 : 420);
+    };
+    d.addEventListener('click', e => { e.stopPropagation(); go(); });
+    later(go, F.skip ? 500 : RM ? 1200 : 3000);
+    F.chapGo = go;
+  }
+
+  /* ---------------- 掛勾 ---------------- */
+  const _startCase = startCase;
+  startCase = function (i) {
+    clearAll(); F.run++; F.log = []; F.pend = null; lastName = '';
+    stage.querySelectorAll('.fx5chap').forEach(x => x.remove());
+    if (Q.get('chap') !== '0') chapCard(i); else F.hold = false;
+    _startCase(i);
+  };
+
+  const _exec = exec;
+  exec = function (s) {
+    if (F.hold) { F.pend = s; mode = 'dialog'; waiting = false; showCtrl(null); return; }
+    F.line++;
+    if (s && s.scene) {
+      mode = 'dialog'; waiting = false; showCtrl(null);
+      const sc = $('scene');
+      sc.className = 'scene fx5scene';
+      sc.innerHTML = `<div class="fx5pg"><b>${s.scene}</b>${s.sub ? `<span>${s.sub}</span>` : ''}</div>`;
+      sc.hidden = false; try { sfx.page(); } catch (e) { }
+      $('name').textContent = ''; $('text').textContent = ''; lastName = '';
+      if (!RM) { stage.classList.remove('fx5flick'); void stage.offsetWidth; stage.classList.add('fx5flick'); setTimeout(() => stage.classList.remove('fx5flick'), 600); }
+      const dur = F.skip ? 450 : 1900;
+      later(() => sc.classList.add('out'), Math.max(0, dur - 350));
+      later(() => { sc.hidden = true; sc.className = 'scene'; nextStep(); }, dur);
+      return;
+    }
+    if (s && s.end && C && AFTER[C.id] && !G.afterDone) {
+      G.afterDone = 1;
+      runSeq(AFTER[C.id].concat([{ end: 1 }]));
+      return;
+    }
+    if (s && s.c && s.t) logPush(s.c === 'zhou' && /^[（(]/.test(s.t) ? 'th' : '', CH[s.c].name, s.t);
+    else if (s && s.choice) logPush('q', CH[s.choice.c].name, s.choice.q);
+    else if (s && s.present) logPush('q', CH[s.present.c].name, s.present.q);
+    const r = _exec(s);
+    if (s && s.c && s.t) {
+      const nm = $('name'); if (nm.textContent !== lastName) { nm.classList.remove('fx5nm'); void nm.offsetWidth; nm.classList.add('fx5nm'); lastName = nm.textContent; }
+      const pos = stage.dataset.pos;
+      if ((s.flash || s.shake) && s.m !== 'break' && COURT.has(pos) && ['zhou', 'pros', 'zhong', 'judge'].includes(s.c)) slam();
+    }
+    if (s && s.give) flyEv(s.give);
+    return r;
+  };
+
+  const _showStatement = showStatement;
+  showStatement = function (first) {
+    _showStatement(first);
+    try { logPush('t', CH[cur.w].name + '（證詞）', cur.st[stmt].t); } catch (e) { }
+    lastName = $('name').textContent;
+  };
+
+  // 預載：立繪＋本案用到的背景，並 decode（避免第一次出場卡一下）；保留參照避免被回收
+  const keep = new Map();
+  const warm = url => {
+    if (keep.has(url)) return;
+    const im = new Image(); im.decoding = 'async'; im.src = url; keep.set(url, im);
+    if (im.decode) im.decode().catch(() => { });
+    if (keep.size > 220) keep.delete(keep.keys().next().value);
+  };
+  const _preload = preloadCase;
+  preloadCase = function (c) {
+    _preload(c);
+    const ks = new Set();
+    JSON.stringify(c.n).replace(/"c":"(\w+)"(?:,"m":"(\w+)")?/g, (_, id, m) => {
+      const p0 = (c.pos && c.pos[id]) || (CH[id] && CH[id].pos);
+      [p0, 'lobby'].forEach(pp => ['normal', m].forEach(x => { const k = x && CH[id] && portKey(id, x, pp); if (k) ks.add(k); }));
+    });
+    const list = [...ks].map(portURL).concat(['bench', 'def', 'pros', 'stand', 'lobby', 'office'].map(bgURL));
+    const ric = window.requestIdleCallback || (f => setTimeout(() => f({ timeRemaining: () => 8 }), 30));
+    let j = 0; const pump = dl => { while (j < list.length && dl.timeRemaining() > 2) warm(list[j++]); if (j < list.length) ric(pump); };
+    list.slice(0, 12).forEach(warm); j = 12; ric(pump);
+  };
+
+  // 回標題／重來：清掉計時器、標題卡、飛行中的證物
+  const home = $('btnHome').onclick;
+  $('btnHome').onclick = function (e) {
+    clearAll(); F.run++; F.hold = false; F.pend = null;
+    stage.querySelectorAll('.fx5chap,.fx5ring,.fx5bam,.fx5bit').forEach(x => x.remove());
+    document.querySelectorAll('.fx5fly').forEach(x => x.remove());
+    const sc = $('scene'); sc.hidden = true; sc.className = 'scene';
+    return home.call(this, e);
+  };
+
+  /* ---------------- 鍵盤與觸控 ---------------- */
+  document.addEventListener('keydown', e => {
+    if ($('game').hidden || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (!logM.hidden) { if (e.key === 'Escape' || e.key === 'b' || e.key === 'B') { logM.hidden = true; e.preventDefault(); } return; }
+    if (!profM.hidden) return;
+    if (document.querySelector('.modal:not([hidden])')) return;
+    if (e.key === 'b' || e.key === 'B') openLog();
+    else if (e.key === 'a' || e.key === 'A') setAuto(!F.auto);
+    else if (e.key === 's' || e.key === 'S') setSkip(!F.skip);
+    else if ((e.key === 'Enter' || e.key === ' ') && F.hold && F.chapGo) F.chapGo();
+  });
+  // 手機：對話框往上滑＝開對話紀錄
+  let ty = null;
+  $('box').addEventListener('touchstart', e => { ty = e.touches[0].clientY; }, { passive: true });
+  $('box').addEventListener('touchend', e => { if (ty != null && e.changedTouches[0].clientY - ty < -50) openLog(); ty = null; }, { passive: true });
+
+  /* ---------------- 人物檔案 ---------------- */
+  // [id, 首次登場案件（null＝一開始就有）, 身分, 簡介, 揭露（完成該案後追加）]
+  const PROF = [
+    ['zhou', null, '辯護律師', '王小棒律師事務所的主人。冷靜、愛追根究柢，第一次上刑事法庭時連門都沒進過。', ['c13', '十八年前，父親是沐樺的出納，被系統紀錄誣為竊取三百萬，背了一輩子小偷的名聲。「沒有任何人站在他旁邊」——這是他成為辯護律師的理由。']],
+    ['an', null, '辯護人助理', '王小棒的助理，觀察力敏銳，常在關鍵時刻發現證人的小動作。', ['c4', '父親當年向曜鴞資產借錢，哥哥許哲為了保護父親被起訴。她比誰都想知道，曜鴞為什麼會找上她家。']],
+    ['judge', null, '審判長', '把味衣。嚴肅卻公正，耐心有限，但從不因為被告的身分而有所偏頗。'],
+    ['pros', 'c1', '檢察官', '王小咪。全力以赴的檢察官，在法庭上是王小棒最強的對手。', ['c10', '一路追查霓垣，被沈靜文以偽造收據誣陷收賄。洗清罪名後回到檢察官席：「下次見面，我還是會全力以赴。」']],
+    ['lin', 'c1', '沐樺總務部職員', '林曉晴。被控從保險箱竊取零用金，王小棒執業後的第一件刑事案被告。'],
+    ['chen', 'c1', '夜班保全', '陳志明。利用停電與備用鑰匙竊取零用金，嫁禍林曉晴。'],
+    ['wu', 'c2', '沐樺採購專員', '吳承翰。被假冒廠商的帳戶變更通知所騙，兩度被推上被告席。'],
+    ['fang', 'c2', '沐樺財務', '方振宇。在沐樺做了十五年財務的老手。'],
+    ['he', 'c3', '頂樓住戶', '何阿財。在深夜的疲勞訊問下「自白」放火，其實起火原因是延長線短路。'],
+    ['guo', 'c3', '刑警', '郭建國。辦案二十年的老刑警，曾以夜間詢問取得何阿財的自白。', ['c13', '調任鑑識科後只講火場看到的東西。他在終章誠實交出的殘骸鑑定，成了翻案的關鍵。']],
+    ['zhe', 'c4', '小安的哥哥', '許哲。為了保護父親奪下討債者的鋁棒；後來又被霓垣誣陷入侵伺服器。'],
+    ['ma', 'c4', '曜鴞的討債人', '馬國豪。持鋁棒攻擊許哲的父親，自稱「正派做生意」。'],
+    ['lai', 'c5', '曜鴞資產董事長', '賴文淵。曜鴞的掌舵者，最後在袖扣與抓痕前認罪。', ['c13', '他以為自己在下棋，其實曜鴞需要的客戶名冊，一直是從沐樺資安部買來的。']],
+    ['zheng', 'c6', '沐樺會計', '鄭雅雯。接到 AI 合成的「財務長」來電，匯出兩百萬。'],
+    ['ge', 'c6', '沐樺資安長', '葛志遠。「沐樺的每一封郵件、每一通電話，都逃不過我的系統。」', ['c13', '午夜的棋手。十八年前竄改系統紀錄挪用三百萬、嫁禍王小棒的父親；之後把沐樺的客戶名冊與錄音賣給曜鴞和霓垣。第五案後的匿名信，也是他寄的。']],
+    ['wen', 'c7', '霓垣系統管理員', '溫子傑。刪除交易資料後，嫁禍給合約已終止的許哲。'],
+    ['bo', 'c8', '外送員', '陳柏宇。在深夜的十字路口停下來救人，卻被當成肇事者。'],
+    ['dai', 'c8', '霓垣董事之子', '戴少廷。酒後駕駛 SUV 肇事逃逸。'],
+    ['fan', 'c9', '霓垣前會計', '范書瑤。準備揭發霓垣洗錢的吹哨者，被反告誹謗。'],
+    ['du', 'c9', '霓垣公關經理', '杜仲恆。代表霓垣要求「還公司一個清白」。'],
+    ['zhong', 'c10', '檢察官', '鍾毅。言詞嚴厲，但相信檢察官的任務是發現真實，不是定罪。', ['c13', '終章中主動交出火警總機原始紀錄與鑑定結果——「這是檢方欠他的。」']],
+    ['shen', 'c10', '霓垣投資負責人', '沈靜文。接手曜鴞的人頭帳戶，誣陷王小咪收賄。', ['c13', '她口中「從來不站上棋盤的人」，就是賣給她資料的葛志遠。']],
+    ['fu', 'c10', '霓垣業務經理', '傅明翰。作證「親手把錢交給王檢察官」的人。'],
+    ['luo', 'c11', '拳擊手', '羅志剛。比賽中出拳後對手倒下，被控傷害致死。'],
+    ['kang', 'c11', '場邊證人', '康偉。「那天我就在場邊，看得一清二楚。」'],
+    ['mei', 'c12', '柯家長媳', '柯美玲。被控在晚餐湯裡下毒。'],
+    ['xiang', 'c12', '柯家姪子', '柯子翔。下毒後又親手打了 119，中止犯的典型。']
+  ];
+  const profM = modal('fx5prof', '人物檔案');
+  const seenKey = 'mc-prof-seen-v1';
+  let seen = []; try { seen = JSON.parse(localStorage.getItem(seenKey) || '[]'); } catch (e) { }
+  const isOpen = p => !p[1] || !!(P.done && P.done[p[1]]);
+  const revOpen = p => p[4] && P.done && P.done[p[4][0]];
+  const pimg = id => portURL(portKey(id, 'normal', 'lobby') || id + '-normal');
+  let profSel = 'zhou';
+  function renderProf() {
+    const b = profM.querySelector('.fx5body'); const n = PROF.filter(isOpen).length;
+    profM.querySelector('h2 span').innerHTML = `人物檔案 <small style="font-size:13px;color:var(--muted);letter-spacing:.05em">${n} / ${PROF.length}</small>`;
+    const p = PROF.find(x => x[0] === profSel) || PROF[0];
+    const ch = CH[p[0]], open = isOpen(p);
+    const ci = p[1] ? CASES.findIndex(c => c.id === p[1]) : -1;
+    const det = open
+      ? `<div class="fx5pd"><img src="${pimg(p[0])}" alt=""><div><b>${ch.name}</b><small>${p[2]}${ci >= 0 ? '　・初登場：' + CASES[ci].name : ''}</small><p>${p[3]}</p>${p[4] ? (revOpen(p) ? `<p class="rev">${p[4][1]}</p>` : `<p class="rev" style="opacity:.6">（完成「${CASES.find(c => c.id === p[4][0]).name}」後揭露更多）</p>`) : ''}</div></div>`
+      : `<div class="fx5pd"><img src="${pimg(p[0])}" alt="" style="filter:brightness(0);opacity:.5"><div><b>？？？</b><small>完成${ci === 12 ? '終章' : '第' + CN[ci] + '案'}後解鎖</small><p>這份檔案還是空白的。</p></div></div>`;
+    b.innerHTML = det + '<div class="fx5ppl">' + PROF.map(x => {
+      const o = isOpen(x), nw = o && !seen.includes(x[0] + (revOpen(x) ? '+' : ''));
+      return `<button type="button" data-id="${x[0]}" class="${o ? '' : 'lock'} ${x[0] === profSel ? 'sel' : ''} ${nw ? 'new' : ''}"><img src="${pimg(x[0])}" alt="" loading="lazy">${o ? CH[x[0]].name : '？？？'}</button>`;
+    }).join('') + '</div>';
+    if (open) { const k = p[0] + (revOpen(p) ? '+' : ''); if (!seen.includes(k)) { seen.push(k); try { localStorage.setItem(seenKey, JSON.stringify(seen)); } catch (e) { } } }
+  }
+  profM.addEventListener('click', e => { const b = e.target.closest('.fx5ppl button'); if (b) { profSel = b.dataset.id; renderProf(); } });
+  function openProf() { renderProf(); profM.hidden = false; }
+  F.openProf = openProf; F.PROF = PROF;
+  const pb = document.createElement('button'); pb.className = 'chip'; pb.id = 'btnProf'; pb.type = 'button'; pb.textContent = '👥 人物檔案';
+  $('btnAch').after(pb); pb.onclick = openProf;
+  document.addEventListener('keydown', e => { if (!profM.hidden && e.key === 'Escape') profM.hidden = true; });
+})();
+</script>
+<!--/FX5-->
 
 </html>
