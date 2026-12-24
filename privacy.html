@@ -19,11 +19,17 @@ a{color:var(--brass)}
 <body>
 <main>
 <h1>隱私權政策</h1>
-<small>最後更新：2026-11-12</small>
+<small>最後更新：2026-12-24</small>
 
 <h2>本網站收集哪些資料</h2>
 <p>本網站是一款瀏覽器遊戲，不需要註冊或登入，也不會要求你提供姓名、電子郵件等個人資料。</p>
-<p>你的遊戲進度（已結案的案件、評價、已收錄的法條）只儲存在你自己裝置的瀏覽器中（localStorage），不會傳送到本網站或任何伺服器。清除瀏覽器資料後，進度就會消失。</p>
+<p>你的遊戲進度（已結案的案件、評價、已收錄的法條）只儲存在你自己裝置的瀏覽器中（localStorage），不會傳送到本網站或任何伺服器（匿名次數統計見下一節）。清除瀏覽器資料後，進度就會消失。</p>
+
+<h2>匿名遊玩統計</h2>
+<p>為了知道玩家在哪裡卡住，遊戲會送出簡單的次數：開啟、開始、過第一關、破關、停留了多久，以及是不是第一次玩。伺服器只存每天的加總數字，不存姓名、識別碼、你的選擇或存檔，也不使用 Cookie。IP 位址只在伺服器記憶體中暫時用來防止灌票，不會寫入儲存空間。瀏覽器開啟「不要追蹤」時不會送出。</p>
+<p>這個設定由 cashwang77-dev.github.io 上的各款遊戲共用：<button type="button" id="gsT" style="font:inherit;padding:6px 12px;cursor:pointer"></button></p>
+<script>(function(){var b=document.getElementById('gsT');function s(){try{b.textContent=localStorage.getItem('gs-off')?'目前已關閉，按這裡開啟統計':'目前開啟，按這裡關閉統計'}catch(e){b.textContent='此瀏覽器無法儲存設定，統計不會送出';b.disabled=true}}
+b.onclick=function(){try{localStorage.getItem('gs-off')?localStorage.removeItem('gs-off'):localStorage.setItem('gs-off','1')}catch(e){}s()};s()})()</script>
 
 <h2>廣告與 Cookie</h2>
 <p>本網站或相關文章頁面可能使用 Google AdSense 等第三方廣告服務。第三方供應商（包括 Google）會使用 Cookie，依據你先前造訪本網站或其他網站的紀錄來放送廣告。</p>

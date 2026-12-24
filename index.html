@@ -10,6 +10,7 @@
 <meta property="og:image" content="https://cashwang77-dev.github.io/midnight-court/img/promo/cover.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#13100e">
+<script src="stats.js?v=1" data-game="midnight"></script>
 <title>Cash的午夜檔案室</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -3388,7 +3389,7 @@ function showResume(){
   el.innerHTML=`<span>上次玩到：<b>${c.no}　${c.name}</b><br><small>${dt.getMonth()+1}/${dt.getDate()} ${String(dt.getHours()).padStart(2,'0')}:${String(dt.getMinutes()).padStart(2,'0')} 存檔・從該段開頭繼續</small></span><button type="button" id="btnResume">▶ 繼續上次的案件</button>`;
   el.hidden=false;$('btnResume').onclick=()=>resumeGame(d.G);
 }
-function resumeGame(g){
+function resumeGame(g){window.GSTAT&&GSTAT('start');
   ensureAC();preloadCase(CASES[g.ci]);
   C=CASES[g.ci];G=g;G.hp=G.cp.hp;G.ev=G.cp.ev.slice();G.loc=G.cp.loc;renderHP();
   $('topTitle').textContent=C.name;$('topNo').textContent=C.no;$('over').hidden=true;
@@ -3788,13 +3789,13 @@ function preloadCase(c){
 }
 function startCase(i){
   ensureAC();preloadCase(CASES[i]);
-  C=CASES[i];G=newGame(i);renderHP();
+  C=CASES[i];G=newGame(i);renderHP();window.GSTAT&&GSTAT('start');
   $('topTitle').textContent=C.name;$('topNo').textContent=C.no;
   $('over').hidden=true;
   show('game');go('intro');
 }
 function finish(){
-  mode='end';
+  mode='end';window.GSTAT&&GSTAT('first');
   let rank=G.wrong===0?'S':G.wrong<=1?'A':G.wrong<=3?'B':'C';
   if(G.hints&&rank==='S')rank='A';
   const bonus=G.hp*200+(G.wrong?0:500)+(G.hints?0:300)+(G.chal?600:0);G.score+=bonus;
@@ -3806,7 +3807,7 @@ function finish(){
   saveP();clearResume();
   $('endNo').textContent=C.no+'　'+C.name;
   $('endText').textContent=C.verdict;
-  const last=!!C.mini||G.ci===CASES.filter(c=>!c.mini).length-1;
+  const last=!!C.mini||G.ci===CASES.filter(c=>!c.mini).length-1;if(last&&!C.mini)window.GSTAT&&GSTAT('clear');
   $('stats').innerHTML=`<div><small>評價</small><b class="${rank}">${rank}</b></div><div><small>得分</small><b>${G.score}</b></div><div><small>最大連擊</small><b>${G.maxCombo}</b></div><div><small>剩餘信任</small><b>${G.hp} / 5</b></div><div><small>追問次數</small><b>${G.press}</b></div><div><small>錯誤次數</small><b>${G.wrong}</b></div><div><small>提示</small><b>${G.hints}</b></div><div><small>法典收錄</small><b>${P.laws.length} / ${LAW_ORDER.length}</b></div>`;
   if(G.chal)$('stats').insertAdjacentHTML('afterbegin','<div><small>模式</small><b>🔥 挑戰</b></div>');
   // 延伸閱讀：本案用到的法條解說文章
