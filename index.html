@@ -574,7 +574,7 @@ function portKey(id,mood,pos){
   const m=[mood||'normal',...(MOOD_FALL[mood]||[]),'normal'].find(x=>ms.includes(x));
   return k+'-'+m;
 }
-const portURL=k=>`${ASSET}img/ch/${k}.webp`;
+const portURL=k=>`${ASSET}img/ch/${k}.webp?v=2`;
 // 場景背景（img/bg/<場景>.webp）；數字＝桌面上緣在圖中的高度比例，下方切出來當前景蓋住人物下緣
 const BGIMG={bench:.83,pros:.812,def:.777,stand:.668,lobby:0,office:0};
 const bgURL=p=>`${ASSET}img/bg/${p}.webp`;
