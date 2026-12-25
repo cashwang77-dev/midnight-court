@@ -391,7 +391,7 @@
   }
   function ending() {
     const f = E.S.fin, ep = epi();
-    const got = E.endView({ id: f.end, end: END[f.end], bg: 'inv_c12', bgm: f.end === 'c' ? 'lobby' : 'win', who: ALL, epi: ep, again: '再綁一次紅線', restart: () => { E.S = fresh(); intro(); } });
+    const got = E.endView({ id: f.end, pz: 's2b', all: END, end: END[f.end], bg: 'inv_c12', bgm: f.end === 'c' ? 'lobby' : 'win', who: ALL, epi: ep, again: '再綁一次紅線', restart: () => { E.S = fresh(); intro(); } });
     unlock('s2b'); if (FOUR.every(k => f.R[k]) && f.fall) setTimeout(() => unlock('s2bno'), 1700); if (got.length >= 4) setTimeout(() => unlock('s2ball'), 3400);
   }
   ACH.push(['s2b', '🧶', '四個人都說是我', '第二季第二案：走到一個結局'], ['s2bno', '🩴', '誰都不是', '第二季第二案：證明四個人都沒有推'], ['s2ball', '🍲', '四副碗筷', '第二季第二案：看過四個結局']);

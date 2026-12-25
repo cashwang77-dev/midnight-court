@@ -3814,6 +3814,7 @@ function finish(){
   const ks=[...new Set([...JSON.stringify(C).matchAll(/"law":"(\w+)"/g)].map(x=>x[1]))].filter(k=>BLOG[k]);
   $('reading').innerHTML=(C.blog?`<small>📰 本案的生活法律文章</small><a href="${C.blog}" target="_blank" rel="noopener">${C.blogT} →</a>`:'')+'<small>📖 延伸閱讀・本案法條白話解說</small>'+ks.map(k=>`<a href="${blogURL(k)}" target="_blank" rel="noopener">${LAWS[k].t}（${LAWS[k].n}）→</a>`).join('');
   $('reading').hidden=!ks.length&&!C.blog;
+  window.PZ_END&&PZ_END(C.id,rank);
   $('btnNext').textContent=last?'全案終結':'下一案';
   $('btnNext').hidden=last;
   G.lastRank=rank;
@@ -5356,7 +5357,9 @@ body.fx4on .modal,body.fx4on .achToast{z-index:80 !important}
 })();
 </script>
 <!--/FX5-->
-<script src="season2.js?v=2"></script>
-<script src="season2b.js?v=1"></script>
+<script src="plaza.js?v=204ee530"></script>
+<script src="plaza-game.js?v=feaaa030"></script>
+<script src="season2.js?v=3"></script>
+<script src="season2b.js?v=2"></script>
 
 </html>

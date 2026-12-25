@@ -613,7 +613,7 @@
     const g = h('div', 'g'); o.who.forEach((p, i) => { const b = h('div', 's2p', `<span class="im"><img src="${face(p, E[p][0], 'office')}" alt=""></span><b>${CH[p].name}</b><p>${E[p][1]}</p>`); b.style.animationDelay = .5 + i * .35 + 's'; g.append(b); }); e.append(g);
     e.append(h('p', 's', `<span style="display:block;text-align:center;font-size:13px">看過的結局　${got.length} / 4</span>`));
     const bt = h('div', 'bt'), again = h('button', '', o.again), out = h('button', '', '回案件列表'); again.type = out.type = 'button';
-    again.onclick = o.restart; out.onclick = close; bt.append(again, out); e.append(bt);
+    again.onclick = o.restart; out.onclick = close; bt.append(again, out); e.append(bt); window.PZ_S2 && PZ_S2(bt, o.pz || 's2', o.id, o.all || END, got);
     try { window.GSTAT && GSTAT('clear'); } catch (x) { }
     return got;
   }
