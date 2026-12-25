@@ -5,12 +5,13 @@
 (() => {
   const Q = new URLSearchParams(location.search);
   const RM = () => matchMedia('(prefers-reduced-motion: reduce)').matches && Q.get('fxmotion') !== '1';
-  const KEY2 = 'mc-s2-v1', NIGHTS = 5;
+  const NIGHTS = 5;
+  let KEY2 = 'mc-s2-v1';   // 目前開著的案件用的存檔鍵；換案由 open(案件) 切換
   const snd = (n, ...a) => { try { sfx[n] && sfx[n](...a); } catch (e) { } };
   const h = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.innerHTML = x; return e; };
 
   /* ---------- 證物 ---------- */
-  const EV = {
+  let EV = {
     jacket: ['外送外套', 'coat', '蓋在何阿財身上。內側寫著詹宏文的名字。'],
     wound: ['診斷書', 'med', '後腦著地。左小腿有一道橫的瘀青，離地約四十公分。'],
     note: ['口袋的便條', 'mail', '「共餐費三萬，給阿珠。」裝錢的信封不見了。'],
@@ -142,7 +143,7 @@
   };
 
   /* 現場 */
-  const PLACES = {
+  let PLACES = {
     alley: {
       bg: 'inv_c4', name: '巷口', sub: '一點多，跟那天晚上同一個時間', start: '50%',
       spots: [
@@ -169,9 +170,9 @@
   /* ---------- 狀態 ---------- */
   let S = null, root, el = {}, alive = 0;
   const fresh = () => ({ v: 1, night: 0, ev: START.slice(), core: {}, side: {}, cold: {}, links: {}, seen: {}, tried: [], who: null, what: null, card: null, hearing: 0, bonus: 0, dongSelf: 0, dongTold: 0, phase: 'intro', fin: null });
-  const load = () => { try { const s = JSON.parse(localStorage.getItem(KEY2)); return s && s.v === 1 ? s : null; } catch (e) { return null; } };
+  const load = (k = KEY2) => { try { const s = JSON.parse(localStorage.getItem(k)); return s && s.v === 1 ? s : null; } catch (e) { return null; } };
   const save = () => { try { localStorage.setItem(KEY2, JSON.stringify(S)); } catch (e) { } };
-  const ends = () => { try { return JSON.parse(localStorage.getItem(KEY2 + '-ends')) || []; } catch (e) { return []; } };
+  const ends = (k = KEY2) => { try { return JSON.parse(localStorage.getItem(k + '-ends')) || []; } catch (e) { return []; } };
   const left = () => NIGHTS + S.bonus - S.night;
 
   /* ---------- 樣式 ---------- */
@@ -293,7 +294,7 @@
 .s2e .bt{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .s2e .bt button{background:#3a2617;border:1px solid var(--brass);border-radius:4px;padding:12px 22px}
 .cc.s2card{border-color:#8c1c25!important;background:linear-gradient(120deg,rgba(140,28,37,.28),transparent 70%)}
-.cc.s2card .ttl::after{content:"新";margin-left:10px;background:#c0262f;color:#fff;font:700 12px var(--f-body);padding:2px 7px;border-radius:3px;vertical-align:middle}
+.cc.s2new .ttl::after{content:"新";margin-left:10px;background:#c0262f;color:#fff;font:700 12px var(--f-body);padding:2px 7px;border-radius:3px;vertical-align:middle}
 @media (prefers-reduced-motion:reduce){#s2 *,.s2e *{animation:none!important}}
 `));
 
@@ -328,6 +329,7 @@
       if (!s) { alive++; return done(); }
       if (s.give) { if (S.ev.includes(s.give)) return next(); cbk = 1; return give(s.give, () => { cbk = null; next(); }); }
       if (s.do) { s.do(); return next(); }
+      if (s.wait) { cbk = 1; return s.wait(v, () => { if (me !== alive) return; cbk = null; next(); }); }
       if (s.pick) {
         cbk = 1; const p = h('div', 'pick');
         s.pick.forEach(([t, fn]) => { const b = h('button', '', t); b.type = 'button'; b.onclick = e => { e.stopPropagation(); snd('press'); p.remove(); cbk = null; const more = fn(); if (more) lines.splice(i, 0, ...more); next(); }; p.append(b); });
@@ -372,7 +374,7 @@
       };
       im.append(b);
     }
-    const go = h('button', 'goB', '回事務所'); go.type = 'button'; go.onclick = () => { snd('page'); board(); }; v.append(go);
+    const go = h('button', 'goB', '回事務所'); go.type = 'button'; go.onclick = () => { snd('page'); K.board(); }; v.append(go);
     // 直式手機：鏡頭先從左掃到右再停下，讓人知道畫面可以滑
     requestAnimationFrame(() => {
       const w = sc.scrollWidth - sc.clientWidth, to = w * parseFloat(P0.start) / 100; if (w < 8 || RM()) { sc.scrollLeft = to; return; }
@@ -603,16 +605,20 @@
       ye: f.r2 && !c.ye ? ['happy', '共餐班多了兩張椅子。茶葉罐又拿來裝茶葉了。'] : k.ye ? ['normal', '錢還給共餐班了。她還是每天晚上起來，看一次門鎖。'] : ['sad', '每天晚上起來一次，打開茶葉罐，再蓋回去。']
     };
   }
-  function ending() {
-    alive++; const f = S.fin, v = view(), e = h('div', 's2e'), E = epi(); v.append(e); music(f.end === 'c' ? 'lobby' : 'win');
-    e.style.backgroundImage = `linear-gradient(rgba(10,8,8,.72),rgba(10,8,8,.88)),url(${sceneBG(f.end === 'c' ? 'inv_c4' : 'inv_c12')})`;
-    const got = ends(); if (!got.includes(f.end)) { got.push(f.end); try { localStorage.setItem(KEY2 + '-ends', JSON.stringify(got)); } catch (x) { } }
-    e.innerHTML = `<p class="t">${END[f.end][0]}</p><p class="s">${END[f.end][1]}</p>`;
-    const g = h('div', 'g'); WHO.forEach((p, i) => { const b = h('div', 's2p', `<span class="im"><img src="${face(p, E[p][0], 'office')}" alt=""></span><b>${CH[p].name}</b><p>${E[p][1]}</p>`); b.style.animationDelay = .5 + i * .35 + 's'; g.append(b); }); e.append(g);
+  function endView(o) {
+    alive++; const v = view(), e = h('div', 's2e'), E = o.epi; v.append(e); music(o.bgm);
+    e.style.backgroundImage = `linear-gradient(rgba(10,8,8,.72),rgba(10,8,8,.88)),url(${sceneBG(o.bg)})`;
+    const got = ends(); if (!got.includes(o.id)) { got.push(o.id); try { localStorage.setItem(KEY2 + '-ends', JSON.stringify(got)); } catch (x) { } }
+    e.innerHTML = `<p class="t">${o.end[0]}</p><p class="s">${o.end[1]}</p>`;
+    const g = h('div', 'g'); o.who.forEach((p, i) => { const b = h('div', 's2p', `<span class="im"><img src="${face(p, E[p][0], 'office')}" alt=""></span><b>${CH[p].name}</b><p>${E[p][1]}</p>`); b.style.animationDelay = .5 + i * .35 + 's'; g.append(b); }); e.append(g);
     e.append(h('p', 's', `<span style="display:block;text-align:center;font-size:13px">看過的結局　${got.length} / 4</span>`));
-    const bt = h('div', 'bt'), again = h('button', '', '再走一次那條巷子'), out = h('button', '', '回案件列表'); again.type = out.type = 'button';
-    again.onclick = () => { S = fresh(); intro(); }; out.onclick = close; bt.append(again, out); e.append(bt);
+    const bt = h('div', 'bt'), again = h('button', '', o.again), out = h('button', '', '回案件列表'); again.type = out.type = 'button';
+    again.onclick = o.restart; out.onclick = close; bt.append(again, out); e.append(bt);
     try { window.GSTAT && GSTAT('clear'); } catch (x) { }
+    return got;
+  }
+  function ending() {
+    const f = S.fin, got = endView({ id: f.end, end: END[f.end], bg: f.end === 'c' ? 'inv_c4' : 'inv_c12', bgm: f.end === 'c' ? 'lobby' : 'win', who: WHO, epi: epi(), again: '再走一次那條巷子', restart: () => { S = fresh(); intro(); } });
     unlock('s2a'); if (f.no && f.r1) setTimeout(() => unlock('s2no'), 1700); if (got.length >= 4) setTimeout(() => unlock('s2all'), 3400);
   }
   ACH.push(['s2a', '📌', '最後一單', '第二季第一案：走到一個結局'], ['s2no', '🧢', '替他留著', '第二季第一案：沒有說出打 119 的人'], ['s2all', '🧵', '四條紅線', '第二季第一案：看過四個結局']);
@@ -633,17 +639,24 @@
   }
 
   /* ---------- 進出 ---------- */
-  function open() {
-    if (root) return; S = load();
-    root = h('div'); root.id = 's2'; root.setAttribute('role', 'dialog'); root.setAttribute('aria-label', '第二季 最後一單');
+  /* 每個案件一份：key 存檔、ev 證物、places 現場、cast 預載的人、board/start/resize */
+  const CASE1 = {
+    key: KEY2, ev: EV, places: PLACES, title: '最後一單', cast: [...WHO, 'an', 'zhou', 'he'], board: () => board(), resize: () => threads(),
+    start() {
+      if (!S || S.phase === 'intro') { S = fresh(); intro(); }
+      else if (S.phase === 'end') ending();
+      else { if (S.phase === 'court') S.hearing = Math.max(0, S.hearing - 1); board(); }
+    }
+  };
+  let K = CASE1;
+  function open(k) {
+    if (root) return; K = k && k.key ? k : CASE1; KEY2 = K.key; EV = K.ev; PLACES = K.places; S = load();
+    root = h('div'); root.id = 's2'; root.setAttribute('role', 'dialog'); root.setAttribute('aria-label', '第二季 ' + K.title);
     const x = h('button', 'x', '離開'); x.type = 'button'; x.onclick = close; root.append(x); document.body.append(root); document.body.style.overflow = 'hidden';
     try { window.GSTAT && GSTAT('start'); } catch (e) { }
-    [...WHO, 'an', 'zhou', 'he'].forEach(p => new Image().src = face(p, 'normal', 'office'));
+    K.cast.forEach(p => new Image().src = face(p, 'normal', 'office'));
     if (S && S.pend) { S.pend.forEach(k => S.ev.includes(k) || S.ev.push(k)); S.pend = null; }
-    if (!S || S.phase === 'intro') { S = fresh(); intro(); }
-    else if (S.phase === 'end') ending();
-    else if (S.phase === 'court') { S.hearing = Math.max(0, S.hearing - 1); board(); }
-    else board();
+    K.start();
   }
   function close() {
     if (!root) return; alive++; save(); root.remove(); root = null; document.body.style.overflow = ''; show('title'); renderCases();
@@ -660,16 +673,18 @@
       if (v && v._next) { e.preventDefault(); v._next(); }
     }
   }, true);
-  addEventListener('resize', () => root && threads());
+  addEventListener('resize', () => root && K.resize());
 
   const _rc = renderCases;
   renderCases = function () {
-    _rc(); const s = load(), n = ends().length;
+    _rc(); const s = load(CASE1.key), n = ends(CASE1.key).length;
     const b = h('button', 'cc s2card', `<span class="no">第二季　第一案</span><span class="ttl">最後一單</span><span class="chg">自由推理・約 15 分鐘・四個結局</span><span class="chg">凌晨一點，何阿財倒在巷口。那條巷子裡有五個人，沒有一個把話說完。</span><span class="tag open">${s && s.phase !== 'end' && s.phase !== 'intro' ? '繼續' : n ? `看過 ${n} / 4 個結局` : '隨時可玩'}</span>`);
     b.type = 'button'; b.id = 's2open'; b.addEventListener('click', e => { e.stopPropagation(); open(); });
     const t = h('h3', 'part', '第二季　自己找答案'); $('cases').prepend(t, b);
   };
   renderCases();
   if (Q.get('s2') === '1') setTimeout(open, 300);
+  /* 給第二案以後用的共用引擎（season2b.js） */
+  window.S2ENG = { h, snd, face, talk, give, view, place, save, load, ends, endView, sceneBG, curve, xy, RM, open, stop: () => ++alive, get S() { return S; }, set S(v) { S = v; }, get root() { return root; } };
   window.__s2 = { open, close, get S() { return S; }, set S(v) { S = v; }, board, TRUE, EV, next() { const g = root.querySelector('.got'); if (g) return g._go && g._go(); const v = root.querySelector('.v'); v && v._next && v._next(); } };
 })();
